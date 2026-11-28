@@ -1,0 +1,932 @@
+{
+  "registry_version": "0.4.0",
+  "mappings": [
+    {
+      "mapping_id": "MAP-001",
+      "source": {
+        "id": "APP-PORTAL",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_AS",
+      "target": {
+        "id": "DEP-PORTAL",
+        "type": "technology.Deployment",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S32 step1 data join; a4 DEP-PORTAL.component_id = APP-PORTAL; a3 APP-PORTAL.deployed_as lists DEP-PORTAL"
+      ],
+      "rationale": "data join; a4 DEP-PORTAL.component_id = APP-PORTAL; a3 APP-PORTAL.deployed_as lists DEP-PORTAL",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-002",
+      "source": {
+        "id": "APP-SCHED",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_AS",
+      "target": {
+        "id": "DEP-SCHED",
+        "type": "technology.Deployment",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S32 step1 data join; a4 DEP-SCHED.component_id = APP-SCHED; a3 APP-SCHED.deployed_as lists DEP-SCHED"
+      ],
+      "rationale": "data join; a4 DEP-SCHED.component_id = APP-SCHED; a3 APP-SCHED.deployed_as lists DEP-SCHED",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-003",
+      "source": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_AS",
+      "target": {
+        "id": "DEP-NOTIFY",
+        "type": "technology.Deployment",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S32 step1 data join; a4 DEP-NOTIFY.component_id = APP-NOTIFY; a3 APP-NOTIFY.deployed_as lists DEP-NOTIFY"
+      ],
+      "rationale": "data join; a4 DEP-NOTIFY.component_id = APP-NOTIFY; a3 APP-NOTIFY.deployed_as lists DEP-NOTIFY",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-004",
+      "source": {
+        "id": "APP-REGISTRY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_AS",
+      "target": {
+        "id": "DEP-REGISTRY",
+        "type": "technology.Deployment",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S32 step1 data join; a4 DEP-REGISTRY.component_id = APP-REGISTRY; a3 APP-REGISTRY.deployed_as lists DEP-REGISTRY"
+      ],
+      "rationale": "data join; a4 DEP-REGISTRY.component_id = APP-REGISTRY; a3 APP-REGISTRY.deployed_as lists DEP-REGISTRY",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-005",
+      "source": {
+        "id": "APP-PORTAL",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_ON",
+      "target": {
+        "id": "SYS-RT",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S33 step1 data join (S36 subsumed in S33); a3 APP-PORTAL.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-PORTAL; a4 deployment DEP-PORTAL (component APP-PORTAL) names platform SYS-RT"
+      ],
+      "rationale": "data join (S36 subsumed in S33); a3 APP-PORTAL.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-PORTAL; a4 deployment DEP-PORTAL (component APP-PORTAL) names platform SYS-RT",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-006",
+      "source": {
+        "id": "APP-SCHED",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_ON",
+      "target": {
+        "id": "SYS-RT",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S33 step1 data join (S36 subsumed in S33); a3 APP-SCHED.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-SCHED; a4 deployment DEP-SCHED (component APP-SCHED) names platform SYS-RT"
+      ],
+      "rationale": "data join (S36 subsumed in S33); a3 APP-SCHED.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-SCHED; a4 deployment DEP-SCHED (component APP-SCHED) names platform SYS-RT",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-007",
+      "source": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_ON",
+      "target": {
+        "id": "SYS-RT",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S33 step1 data join (S36 subsumed in S33); a3 APP-NOTIFY.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-NOTIFY; a4 deployment DEP-NOTIFY (component APP-NOTIFY) names platform SYS-RT"
+      ],
+      "rationale": "data join (S36 subsumed in S33); a3 APP-NOTIFY.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-NOTIFY; a4 deployment DEP-NOTIFY (component APP-NOTIFY) names platform SYS-RT",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-008",
+      "source": {
+        "id": "APP-REGISTRY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "DEPLOYED_ON",
+      "target": {
+        "id": "SYS-RT",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "confidence": 0.8,
+      "evidence_class": "attribute_join",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9",
+        "engine_rationale:S33 step1 data join (S36 subsumed in S33); a3 APP-REGISTRY.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-REGISTRY; a4 deployment DEP-REGISTRY (component APP-REGISTRY) names platform SYS-RT"
+      ],
+      "rationale": "data join (S36 subsumed in S33); a3 APP-REGISTRY.deployed_on lists SYS-RT; a4 SYS-RT.hosts lists APP-REGISTRY; a4 deployment DEP-REGISTRY (component APP-REGISTRY) names platform SYS-RT",
+      "baseline_id": "ENGINE-RUN-RUN",
+      "created_by": "sdem-rules/0.10",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-009",
+      "source": {
+        "id": "PRC-BOOK",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): booking runs on the appointment booking service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-010",
+      "source": {
+        "id": "PRC-CANCEL",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): cancelling frees the time through the booking service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-011",
+      "source": {
+        "id": "PRC-CHECKIN",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): check-in marks the appointment arrived through the booking service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-012",
+      "source": {
+        "id": "PRC-REMIND",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-REMIND",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): reminders are sent by the reminder service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-013",
+      "source": {
+        "id": "PRC-REGISTER",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-REGISTER",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): registration uses patient lookup and registration",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-014",
+      "source": {
+        "id": "ROLE-RECEPTIONIST",
+        "type": "business.BusinessRole",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the receptionist changes bookings for patients",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-015",
+      "source": {
+        "id": "ACT-PATIENT",
+        "type": "business.BusinessActor",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#5"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): patients book their own appointments",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-016",
+      "source": {
+        "id": "PRC-BOOK",
+        "type": "business.BusinessProcess",
+        "version": "1.0"
+      },
+      "relationship": "AUTOMATED_BY",
+      "target": {
+        "id": "APF-SLOTS",
+        "type": "application.ApplicationFunction",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "process_model:CLINIC-DESIGN.md#4"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): finding a free time is automated by slot allocation",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-017",
+      "source": {
+        "id": "BSV-BOOKING",
+        "type": "business.BusinessService",
+        "version": "1.0"
+      },
+      "relationship": "REALIZED_BY",
+      "target": {
+        "id": "APS-BOOK",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): online booking is the booking service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-018",
+      "source": {
+        "id": "BSV-REMINDERS",
+        "type": "business.BusinessService",
+        "version": "1.0"
+      },
+      "relationship": "REALIZED_BY",
+      "target": {
+        "id": "APS-REMIND",
+        "type": "application.ApplicationService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): reminders are the reminder service",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-019",
+      "source": {
+        "id": "EV-REQUESTED",
+        "type": "business.BusinessEvent",
+        "version": "1.0"
+      },
+      "relationship": "REALIZED_BY",
+      "target": {
+        "id": "EVA-BOOKED",
+        "type": "application.Event",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "event_design:CLINIC-DESIGN.md#8"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): a request ends in the appointment-booked event",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-020",
+      "source": {
+        "id": "BIF-PORTAL",
+        "type": "business.BusinessInterface",
+        "version": "1.0"
+      },
+      "relationship": "REALIZED_BY",
+      "target": {
+        "id": "AIF-BOOKING-API",
+        "type": "application.ApplicationInterface",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#8"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the portal is served through the booking API",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-021",
+      "source": {
+        "id": "BO-APPT",
+        "type": "business.BusinessObject",
+        "version": "1.0"
+      },
+      "relationship": "MAPPED_TO",
+      "target": {
+        "id": "DE-APPT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "data_model:CLINIC-DESIGN.md#6"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the appointment",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-022",
+      "source": {
+        "id": "BO-PATIENT",
+        "type": "business.BusinessObject",
+        "version": "1.0"
+      },
+      "relationship": "MAPPED_TO",
+      "target": {
+        "id": "DE-PATIENT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "data_model:CLINIC-DESIGN.md#6"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the patient's details",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-023",
+      "source": {
+        "id": "BO-SCHEDULE",
+        "type": "business.BusinessObject",
+        "version": "1.0"
+      },
+      "relationship": "MAPPED_TO",
+      "target": {
+        "id": "DE-SLOT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "data_model:CLINIC-DESIGN.md#6"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): a clinician's schedule is its slots",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-024",
+      "source": {
+        "id": "DE-APPT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "STORED_IN",
+      "target": {
+        "id": "SYS-DB",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): kept in the clinic's database",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-025",
+      "source": {
+        "id": "DE-SLOT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "STORED_IN",
+      "target": {
+        "id": "SYS-DB",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): kept in the clinic's database",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-026",
+      "source": {
+        "id": "DE-PATIENT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "STORED_IN",
+      "target": {
+        "id": "SYS-DB",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): kept in the clinic's database",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-027",
+      "source": {
+        "id": "DE-REMINDER",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "STORED_IN",
+      "target": {
+        "id": "SYS-DB",
+        "type": "technology.SystemSoftware",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): kept in the clinic's database",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-028",
+      "source": {
+        "id": "APP-PORTAL",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "BUILT_AS",
+      "target": {
+        "id": "ART-PORTAL",
+        "type": "technology.Artifact",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "build_pipeline:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): built as its container image",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-029",
+      "source": {
+        "id": "APP-SCHED",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "BUILT_AS",
+      "target": {
+        "id": "ART-SCHED",
+        "type": "technology.Artifact",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "build_pipeline:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): built as its container image",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-030",
+      "source": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "BUILT_AS",
+      "target": {
+        "id": "ART-NOTIFY",
+        "type": "technology.Artifact",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "build_pipeline:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): built as its container image",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-031",
+      "source": {
+        "id": "APP-REGISTRY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "BUILT_AS",
+      "target": {
+        "id": "ART-REGISTRY",
+        "type": "technology.Artifact",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "build_pipeline:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): built as its container image",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-032",
+      "source": {
+        "id": "AIF-BOOKING-API",
+        "type": "application.ApplicationInterface",
+        "version": "1.0"
+      },
+      "relationship": "EXPOSED_THROUGH",
+      "target": {
+        "id": "NODE-EDGE",
+        "type": "technology.Node",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "network_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the booking API reaches patients through the edge gateway",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-033",
+      "source": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "relationship": "SERVED_BY",
+      "target": {
+        "id": "TSV-SMS",
+        "type": "technology.TechnologyService",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "deployment_design:CLINIC-DESIGN.md#9"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): reminders go out through the text message gateway",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    },
+    {
+      "mapping_id": "MAP-034",
+      "source": {
+        "id": "DE-APPT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "ACCESSED_BY",
+      "target": {
+        "id": "APP-SCHED",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the scheduling service books and changes appointments",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29",
+      "access_mode": "read_write"
+    },
+    {
+      "mapping_id": "MAP-035",
+      "source": {
+        "id": "DE-SLOT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "ACCESSED_BY",
+      "target": {
+        "id": "APP-SCHED",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the scheduling service allocates slots",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29",
+      "access_mode": "read_write"
+    },
+    {
+      "mapping_id": "MAP-036",
+      "source": {
+        "id": "DE-PATIENT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "ACCESSED_BY",
+      "target": {
+        "id": "APP-REGISTRY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the registry keeps the patients",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29",
+      "access_mode": "read_write"
+    },
+    {
+      "mapping_id": "MAP-037",
+      "source": {
+        "id": "DE-REMINDER",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "ACCESSED_BY",
+      "target": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the notification service records reminders it sends",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29",
+      "access_mode": "read_write"
+    },
+    {
+      "mapping_id": "MAP-038",
+      "source": {
+        "id": "DE-APPT",
+        "type": "data.DataEntity",
+        "version": "1.0"
+      },
+      "relationship": "ACCESSED_BY",
+      "target": {
+        "id": "APP-NOTIFY",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): the notification service reads the appointment it reminds of",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29",
+      "access_mode": "read"
+    },
+    {
+      "mapping_id": "MAP-039",
+      "source": {
+        "id": "BSV-BOOKING",
+        "type": "business.BusinessService",
+        "version": "1.0"
+      },
+      "relationship": "REALIZED_BY",
+      "target": {
+        "id": "APP-PORTAL",
+        "type": "application.ApplicationComponent",
+        "version": "1.0"
+      },
+      "status": "approved",
+      "evidence": [
+        "application_architecture_document:CLINIC-DESIGN.md#7"
+      ],
+      "rationale": "Stated by jane.architect (not proposed by the engine): patients use online booking through the booking portal",
+      "baseline_id": "PERSON-STATED",
+      "created_by": "sdem connect",
+      "reviewer_id": "jane.architect",
+      "approved_at": "2026-11-29"
+    }
+  ],
+  "metamodel_version": "0.20.0"
+}

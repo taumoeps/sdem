@@ -1,0 +1,213 @@
+{
+  "id": "CE-005",
+  "change_set": "CS-005",
+  "layer": "technology",
+  "round": 1,
+  "at": "2026-11-28T13:46:16+00:00",
+  "agent": "architect",
+  "person": "jane.architect",
+  "impact": {
+    "records": [
+      {
+        "id": "BIF-PORTAL",
+        "name": "Patient booking portal",
+        "level": "business",
+        "classification": "no_impact",
+        "via": [
+          "MAP-032",
+          "MAP-020"
+        ],
+        "cause": "modify of NODE-EDGE",
+        "rule": "modify/up2+ → no_impact (impact rules 0.5.0)"
+      },
+      {
+        "id": "AIF-BOOKING-API",
+        "name": "Booking API",
+        "level": "application",
+        "classification": "review_required",
+        "via": [
+          "MAP-032"
+        ],
+        "cause": "modify of NODE-EDGE",
+        "rule": "modify/up1 → review_required (impact rules 0.5.0)"
+      },
+      {
+        "id": "NODE-EDGE",
+        "name": "Edge gateway",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "modify of NODE-EDGE",
+        "rule": "modify/self → design_change_required (impact rules 0.5.0)"
+      },
+      {
+        "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+        "name": "Cloud — clinic-appointments",
+        "level": "technology",
+        "classification": "no_impact",
+        "via": [
+          "RA4-38",
+          "RA4-39"
+        ],
+        "cause": "modify of NODE-EDGE",
+        "rule": "modify/down2+ → no_impact (impact rules 0.5.0)"
+      },
+      {
+        "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+        "name": "Security zone (DMZ) — cloud (clinic-appointments)",
+        "level": "technology",
+        "classification": "review_required",
+        "via": [
+          "RA4-38"
+        ],
+        "cause": "modify of NODE-EDGE",
+        "rule": "modify/down1 → review_required (impact rules 0.5.0)"
+      }
+    ],
+    "mappings_to_supersede": [],
+    "changed": [
+      "NODE-EDGE"
+    ],
+    "coverage": {
+      "A1": {
+        "present": true,
+        "reached": true,
+        "result": "no_impact_by_rule",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [
+          {
+            "id": "BIF-PORTAL",
+            "classification": "no_impact",
+            "via": [
+              "MAP-032",
+              "MAP-020"
+            ],
+            "rule": "modify/up2+ → no_impact (impact rules 0.5.0)"
+          }
+        ],
+        "paths": [
+          "MAP-020",
+          "MAP-032"
+        ],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ACT-CLINIC",
+          "ACT-FRONTDESK",
+          "EV-MISSED",
+          "ROLE-CLINICIAN"
+        ],
+        "unmapped_count": 4,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "1 record(s) reached through approved links; the impact rules give no_impact for this kind of change; evidence incomplete: 0 link(s) not approved, 4 record(s) with no approved link where one is expected"
+      },
+      "A2": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A3": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "review_required",
+        "related_within_layer": [],
+        "records": [
+          {
+            "id": "AIF-BOOKING-API",
+            "classification": "review_required",
+            "via": [
+              "MAP-032"
+            ],
+            "rule": "modify/up1 → review_required (impact rules 0.5.0)"
+          }
+        ],
+        "paths": [
+          "MAP-032"
+        ],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "API-APPT-CANCEL",
+          "API-APPT-CREATE",
+          "API-SLOTS-LIST"
+        ],
+        "unmapped_count": 3,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "1 record(s) reached through approved links; the strongest rule gives review_required; evidence incomplete: 0 link(s) not approved, 3 record(s) with no approved link where one is expected"
+      },
+      "A4": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "design_change_required",
+        "related_within_layer": [
+          "LOC-REGION",
+          "TIF-HTTPS"
+        ],
+        "records": [
+          {
+            "id": "NODE-EDGE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "modify/self → design_change_required (impact rules 0.5.0)"
+          },
+          {
+            "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+            "classification": "no_impact",
+            "via": [
+              "RA4-38",
+              "RA4-39"
+            ],
+            "rule": "modify/down2+ → no_impact (impact rules 0.5.0)"
+          },
+          {
+            "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+            "classification": "review_required",
+            "via": [
+              "RA4-38"
+            ],
+            "rule": "modify/down1 → review_required (impact rules 0.5.0)"
+          }
+        ],
+        "paths": [
+          "RA4-38",
+          "RA4-39"
+        ],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "NODE-APP",
+          "NODE-DATA",
+          "SYS-MQ"
+        ],
+        "unmapped_count": 3,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "3 record(s) reached through approved links; the strongest rule gives design_change_required; evidence incomplete: 0 link(s) not approved, 3 record(s) with no approved link where one is expected; 2 record(s) linked inside the layer to the changed record(s) are not followed by the impact rules: LOC-REGION, TIF-HTTPS"
+      }
+    },
+    "basis": {
+      "rules_version": "0.5.0",
+      "files": {
+        "business.json": "adf9aeacacd0752c9b4fd4a43e3c48a2725b6fdb0f687bbab3c871a678d0394e",
+        "data.json": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+        "application.json": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3",
+        "technology.json": "a491c75a2fe5a0eb92064278544c8c1b0abe4892f3cfb89179d8775a0f64abc3",
+        "mappings.json": "8c1fdb7d7d0c669b4e18b80d87a49107d4c170272bc7091ebf16dd7fae92fa73"
+      },
+      "approved_links": 38,
+      "approved_links_sha256": "56fce2f79c10c79c627e39f46a54a6021148d5d6c8c8438b8a0cd25c0076a60d"
+    }
+  }
+}

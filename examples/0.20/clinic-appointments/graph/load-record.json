@@ -1,0 +1,99 @@
+{
+  "store": "graph",
+  "entries": [
+    {
+      "build": 1,
+      "at": "2026-11-28T17:28:39+00:00",
+      "inputs": [
+        {
+          "path": "examples/0.20/clinic-appointments/business.json",
+          "kind": "export",
+          "level": "A1",
+          "model_id": "CLINIC-APPOINTMENTS-A1",
+          "model_version": "2026-11-29",
+          "sha256": "f410f7a8e69c89ab1ef7917fdb5db5eb3e15300f9c7e9a1452f4d4e2e61348ad"
+        },
+        {
+          "path": "examples/0.20/clinic-appointments/data.json",
+          "kind": "export",
+          "level": "A2",
+          "model_id": "CLINIC-APPOINTMENTS-A2-data",
+          "model_version": "2026-11-29",
+          "sha256": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f"
+        },
+        {
+          "path": "examples/0.20/clinic-appointments/application.json",
+          "kind": "export",
+          "level": "A3",
+          "model_id": "CLINIC-APPOINTMENTS-A2",
+          "model_version": "2026-11-29",
+          "sha256": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3"
+        },
+        {
+          "path": "examples/0.20/clinic-appointments/technology.json",
+          "kind": "export",
+          "level": "A4",
+          "model_id": "CLINIC-APPOINTMENTS-A3",
+          "model_version": "2026-11-29",
+          "sha256": "a491c75a2fe5a0eb92064278544c8c1b0abe4892f3cfb89179d8775a0f64abc3"
+        },
+        {
+          "path": "examples/0.20/clinic-appointments/mappings.json",
+          "kind": "registry",
+          "registry_version": "0.4.0",
+          "sha256": "bcbc9050caa6305dc3fcf4e737e1f8b4347c1f1c15188b2487be299bbce426fe"
+        }
+      ],
+      "metamodel_version": "0.20.0",
+      "errors": [],
+      "warnings": [],
+      "result": "accepted",
+      "stack": [
+        "business",
+        "data",
+        "application",
+        "technology"
+      ],
+      "outputs": [
+        {
+          "file": "application.graph.json",
+          "sha256": "0e3f14469b9eaaff71a372d6c733bc68cd1dabce5f3502e6f59a7c37856a2814",
+          "nodes": 13,
+          "edges": 13
+        },
+        {
+          "file": "business.graph.json",
+          "sha256": "ac1b6a423c468ddc7c68a4d3c0bf1c5f77d10c93a6cb694de5c64157b0004674",
+          "nodes": 25,
+          "edges": 29
+        },
+        {
+          "file": "data.graph.json",
+          "sha256": "9d069ccbacaeacd54f01dd417fb61b7359e2147f09b01eea634b040b213fa3f5",
+          "nodes": 10,
+          "edges": 8
+        },
+        {
+          "file": "federated.graph.json",
+          "sha256": "2395409945868b467eaebe4307af80e6f2081eaa0a6f5b7070e0cb5c455a8445",
+          "nodes": 40,
+          "edges": 39
+        },
+        {
+          "file": "technology.graph.json",
+          "sha256": "37c5436d8dba29eec42c063d5897ef5aaf54bb4d7e9fb4c2e96eee57ff785905",
+          "nodes": 21,
+          "edges": 26
+        }
+      ],
+      "profile": {
+        "name": "clinic-appointments",
+        "version": 1,
+        "sha256": "04ffae1d05dbe90d8a56cdc6db8305193d9865b16855abb9983ef33de696ef05",
+        "chain": [
+          "clinic-appointments"
+        ]
+      }
+    }
+  ]
+}

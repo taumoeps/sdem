@@ -2,6 +2,14 @@
 
 > Entries before 0.7.0 describe the project under its former name, **SDMM (BIAN Service Domain Mapping Model)**, and its former terms; they are kept as written.
 
+## 0.22.2 — the trace reaches the data; a clinic design without BIAN (2026-11-29)
+
+- **The trace follows an application to the data it uses** (FT-16, the owner's approval). In SDEM 0.20's form an application element's use of data is ACCESSED_BY, from the data entity to the element, and the trace never walked it the other way — so in a design without BIAN, a business service, capability or actor could not reach the Data layer, and MID-05 could not be met. The full trace now walks it both ways — an element reaches its data (`ACCESSES`), data reaches the elements that use it and what depends on them — but a path that takes the new hop takes no other access link, so no trace runs from one application to another through data they share. `--direct-only` is unchanged.
+- **Banking designs** gain those paths, as named differences the owner approved: on the eleven banking examples no trace loses a record, the two with no access links are unchanged, and the most gains are in Payment v2–v4 (an actor now reaches the data its processes write, with its fields). The golden answers are unchanged.
+- The full trace also opens a record's parts when a path that opens them reaches it after another path did — FT-16 had first exposed that a module's interface could be missed.
+- **A second design without BIAN ships with SDEM**: outpatient appointments at a made-up clinic — 69 records in Business, Data, Application and Technology, 39 approved links with evidence. Integrity, conformance, completeness and maturity are met and it is not yet ready to approve: `sdem status` shows why. `sdem new --example clinic-appointments`.
+- **The API operation type cites OpenAPI** (its Operation Object), not BIAN's Semantic API — the owner's approval; its fields and links are unchanged.
+
 ## 0.22.1 — the documents describe the core as it is (2026-11-29)
 
 - **No document says SDEM ships BIAN.** 0.22.0 moved BIAN — its catalogue, licence and the banking examples — into `sdem-bian`, but several guides still said the base BIAN *ships with SDEM* or is *inside SDEM*, that the Payments example ships with it, and that business connects to applications *only through BIAN*. They now say where each lives, that a banking design starts with `sdem new … --with bian` (`sdem-bian` installed), and that a core design connects business to applications directly. The walk-throughs that start a banking design say so.

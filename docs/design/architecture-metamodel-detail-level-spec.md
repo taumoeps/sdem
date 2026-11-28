@@ -76,7 +76,7 @@ Registry self-check (high-level §1.2) — a `bian_*` rule needs a `bian_*` endp
 |---|---|
 | ArchiMate 3.2 | 27 |
 | BIAN BCM | 1 |
-| BIAN Semantic API | 1 |
+| OpenAPI Specification | 1 |
 | SDEM | 6 |
 | TOGAF | 1 |
 

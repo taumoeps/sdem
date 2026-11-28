@@ -1,0 +1,670 @@
+{
+  "graph": {
+    "id": "sdem:CLINIC-APPOINTMENTS-A1",
+    "type": "sdem.local",
+    "label": "A1 local knowledge graph (CLINIC-APPOINTMENTS-A1)",
+    "directed": true,
+    "metadata": {
+      "sdem_store_version": "1.0",
+      "export_sha256": "f410f7a8e69c89ab1ef7917fdb5db5eb3e15300f9c7e9a1452f4d4e2e61348ad",
+      "level": "A1",
+      "model_id": "CLINIC-APPOINTMENTS-A1",
+      "model_version": "2026-11-29",
+      "metamodel_version": "0.20.0",
+      "source_system": "SDEM-NEW"
+    },
+    "nodes": {
+      "A1:CAP-CARE@1.0": {
+        "label": "Outpatient care",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessCapability",
+          "id": "CAP-CARE",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Seeing patients who come in for an appointment, not a stay.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#2"
+          }
+        }
+      },
+      "A1:CAP-APPT@1.0": {
+        "label": "Appointment management",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessCapability",
+          "id": "CAP-APPT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Offering, booking, confirming and changing appointments.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#2"
+          }
+        }
+      },
+      "A1:CAP-REG@1.0": {
+        "label": "Patient registration",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessCapability",
+          "id": "CAP-REG",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Knowing who a patient is and how to reach them.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#2"
+          }
+        }
+      },
+      "A1:VS-VISIT@1.0": {
+        "label": "Book and attend an appointment",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.ValueStream",
+          "id": "VS-VISIT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "From a patient asking for an appointment to being seen.",
+          "attributes": {
+            "stages": [
+              "VSS-REQUEST",
+              "VSS-CONFIRM",
+              "VSS-ATTEND"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#3"
+          }
+        }
+      },
+      "A1:VSS-REQUEST@1.0": {
+        "label": "Request",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.ValueStreamStage",
+          "id": "VSS-REQUEST",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The patient asks for a time with a clinician.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#3"
+          }
+        }
+      },
+      "A1:VSS-CONFIRM@1.0": {
+        "label": "Confirm",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.ValueStreamStage",
+          "id": "VSS-CONFIRM",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The clinic confirms the time and reminds the patient.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#3"
+          }
+        }
+      },
+      "A1:VSS-ATTEND@1.0": {
+        "label": "Attend",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.ValueStreamStage",
+          "id": "VSS-ATTEND",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The patient arrives, checks in and is seen.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#3"
+          }
+        }
+      },
+      "A1:PRC-REGISTER@1.0": {
+        "label": "Register a patient",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessProcess",
+          "id": "PRC-REGISTER",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Record a new patient, or find one already known.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:PRC-BOOK@1.0": {
+        "label": "Book an appointment",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessProcess",
+          "id": "PRC-BOOK",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Offer free times and hold the one the patient picks.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:PRC-REMIND@1.0": {
+        "label": "Remind the patient",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessProcess",
+          "id": "PRC-REMIND",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A reminder the day before, with a way to cancel.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:PRC-CHECKIN@1.0": {
+        "label": "Check in on arrival",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessProcess",
+          "id": "PRC-CHECKIN",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The front desk marks the patient as arrived.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:PRC-CANCEL@1.0": {
+        "label": "Cancel or reschedule",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessProcess",
+          "id": "PRC-CANCEL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Free the time so another patient can have it.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:ACT-CLINIC@1.0": {
+        "label": "The clinic",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessActor",
+          "id": "ACT-CLINIC",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A made-up community clinic.",
+          "attributes": {
+            "actor_kind": "formal organisation",
+            "source_id": "document:CLINIC-DESIGN.md#1"
+          }
+        }
+      },
+      "A1:ACT-PATIENT@1.0": {
+        "label": "Patient",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessActor",
+          "id": "ACT-PATIENT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Anyone who books an appointment.",
+          "attributes": {
+            "actor_kind": "person",
+            "external": true,
+            "source_id": "document:CLINIC-DESIGN.md#1"
+          }
+        }
+      },
+      "A1:ACT-FRONTDESK@1.0": {
+        "label": "Front desk team",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessActor",
+          "id": "ACT-FRONTDESK",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Reception staff at the clinic.",
+          "attributes": {
+            "actor_kind": "organisational unit",
+            "source_id": "document:CLINIC-DESIGN.md#1"
+          }
+        }
+      },
+      "A1:ROLE-RECEPTIONIST@1.0": {
+        "label": "Receptionist",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessRole",
+          "id": "ROLE-RECEPTIONIST",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Checks patients in and changes bookings for them.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#1"
+          }
+        }
+      },
+      "A1:ROLE-CLINICIAN@1.0": {
+        "label": "Clinician",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessRole",
+          "id": "ROLE-CLINICIAN",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Sees patients; owns their clinical schedule.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#1"
+          }
+        }
+      },
+      "A1:BSV-BOOKING@1.0": {
+        "label": "Online booking",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessService",
+          "id": "BSV-BOOKING",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Patients book, change and cancel their own appointments.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#5"
+          }
+        }
+      },
+      "A1:BSV-REMINDERS@1.0": {
+        "label": "Appointment reminders",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessService",
+          "id": "BSV-REMINDERS",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A message before every appointment.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#5"
+          }
+        }
+      },
+      "A1:BO-APPT@1.0": {
+        "label": "Appointment",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessObject",
+          "id": "BO-APPT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A time held for one patient with one clinician.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A1:BO-PATIENT@1.0": {
+        "label": "Patient details",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessObject",
+          "id": "BO-PATIENT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Who the patient is and how to contact them.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A1:BO-SCHEDULE@1.0": {
+        "label": "Clinician schedule",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessObject",
+          "id": "BO-SCHEDULE",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The times each clinician is available.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A1:EV-REQUESTED@1.0": {
+        "label": "Appointment requested",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessEvent",
+          "id": "EV-REQUESTED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A patient asks for an appointment.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:EV-MISSED@1.0": {
+        "label": "Appointment missed",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessEvent",
+          "id": "EV-MISSED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The patient did not come and did not cancel.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#4"
+          }
+        }
+      },
+      "A1:BIF-PORTAL@1.0": {
+        "label": "Patient booking portal",
+        "metadata": {
+          "level": "A1",
+          "type": "A1.BusinessInterface",
+          "id": "BIF-PORTAL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Where patients book online.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#5"
+          }
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "A1:CAP-CARE-composition-CAP-APPT",
+        "source": "A1:CAP-CARE@1.0",
+        "target": "A1:CAP-APPT@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-01"
+        }
+      },
+      {
+        "id": "A1:CAP-CARE-composition-CAP-REG",
+        "source": "A1:CAP-CARE@1.0",
+        "target": "A1:CAP-REG@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-01"
+        }
+      },
+      {
+        "id": "A1:CAP-APPT-serving-VS-VISIT",
+        "source": "A1:CAP-APPT@1.0",
+        "target": "A1:VS-VISIT@1.0",
+        "relation": "serving",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-03"
+        }
+      },
+      {
+        "id": "A1:VS-VISIT-composition-VSS-REQUEST",
+        "source": "A1:VS-VISIT@1.0",
+        "target": "A1:VSS-REQUEST@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-05"
+        }
+      },
+      {
+        "id": "A1:VS-VISIT-composition-VSS-CONFIRM",
+        "source": "A1:VS-VISIT@1.0",
+        "target": "A1:VSS-CONFIRM@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-05"
+        }
+      },
+      {
+        "id": "A1:VS-VISIT-composition-VSS-ATTEND",
+        "source": "A1:VS-VISIT@1.0",
+        "target": "A1:VSS-ATTEND@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-05"
+        }
+      },
+      {
+        "id": "A1:PRC-BOOK-realization-VSS-REQUEST",
+        "source": "A1:PRC-BOOK@1.0",
+        "target": "A1:VSS-REQUEST@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-10"
+        }
+      },
+      {
+        "id": "A1:PRC-REMIND-realization-VSS-CONFIRM",
+        "source": "A1:PRC-REMIND@1.0",
+        "target": "A1:VSS-CONFIRM@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-10"
+        }
+      },
+      {
+        "id": "A1:PRC-CHECKIN-realization-VSS-ATTEND",
+        "source": "A1:PRC-CHECKIN@1.0",
+        "target": "A1:VSS-ATTEND@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-10"
+        }
+      },
+      {
+        "id": "A1:PRC-REGISTER-realization-CAP-REG",
+        "source": "A1:PRC-REGISTER@1.0",
+        "target": "A1:CAP-REG@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-08"
+        }
+      },
+      {
+        "id": "A1:PRC-BOOK-realization-CAP-APPT",
+        "source": "A1:PRC-BOOK@1.0",
+        "target": "A1:CAP-APPT@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-08"
+        }
+      },
+      {
+        "id": "A1:PRC-REMIND-realization-CAP-APPT",
+        "source": "A1:PRC-REMIND@1.0",
+        "target": "A1:CAP-APPT@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-08"
+        }
+      },
+      {
+        "id": "A1:PRC-CHECKIN-realization-CAP-APPT",
+        "source": "A1:PRC-CHECKIN@1.0",
+        "target": "A1:CAP-APPT@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-08"
+        }
+      },
+      {
+        "id": "A1:PRC-CANCEL-realization-CAP-APPT",
+        "source": "A1:PRC-CANCEL@1.0",
+        "target": "A1:CAP-APPT@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-08"
+        }
+      },
+      {
+        "id": "A1:PRC-BOOK-realization-BSV-BOOKING",
+        "source": "A1:PRC-BOOK@1.0",
+        "target": "A1:BSV-BOOKING@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-11"
+        }
+      },
+      {
+        "id": "A1:PRC-CANCEL-realization-BSV-BOOKING",
+        "source": "A1:PRC-CANCEL@1.0",
+        "target": "A1:BSV-BOOKING@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-11"
+        }
+      },
+      {
+        "id": "A1:PRC-REMIND-realization-BSV-REMINDERS",
+        "source": "A1:PRC-REMIND@1.0",
+        "target": "A1:BSV-REMINDERS@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-11"
+        }
+      },
+      {
+        "id": "A1:ACT-CLINIC-aggregation-ACT-FRONTDESK",
+        "source": "A1:ACT-CLINIC@1.0",
+        "target": "A1:ACT-FRONTDESK@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-41"
+        }
+      },
+      {
+        "id": "A1:ACT-FRONTDESK-assignment-ROLE-RECEPTIONIST",
+        "source": "A1:ACT-FRONTDESK@1.0",
+        "target": "A1:ROLE-RECEPTIONIST@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-35"
+        }
+      },
+      {
+        "id": "A1:ROLE-RECEPTIONIST-assignment-PRC-CHECKIN",
+        "source": "A1:ROLE-RECEPTIONIST@1.0",
+        "target": "A1:PRC-CHECKIN@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-36"
+        }
+      },
+      {
+        "id": "A1:ACT-CLINIC-composition-BIF-PORTAL",
+        "source": "A1:ACT-CLINIC@1.0",
+        "target": "A1:BIF-PORTAL@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-53"
+        }
+      },
+      {
+        "id": "A1:PRC-BOOK-access-BO-APPT",
+        "source": "A1:PRC-BOOK@1.0",
+        "target": "A1:BO-APPT@1.0",
+        "relation": "access",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-12"
+        }
+      },
+      {
+        "id": "A1:PRC-BOOK-access-BO-SCHEDULE",
+        "source": "A1:PRC-BOOK@1.0",
+        "target": "A1:BO-SCHEDULE@1.0",
+        "relation": "access",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-12"
+        }
+      },
+      {
+        "id": "A1:PRC-REGISTER-access-BO-PATIENT",
+        "source": "A1:PRC-REGISTER@1.0",
+        "target": "A1:BO-PATIENT@1.0",
+        "relation": "access",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-12"
+        }
+      },
+      {
+        "id": "A1:PRC-CANCEL-access-BO-APPT",
+        "source": "A1:PRC-CANCEL@1.0",
+        "target": "A1:BO-APPT@1.0",
+        "relation": "access",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-12"
+        }
+      },
+      {
+        "id": "A1:EV-REQUESTED-triggering-PRC-BOOK",
+        "source": "A1:EV-REQUESTED@1.0",
+        "target": "A1:PRC-BOOK@1.0",
+        "relation": "triggering",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-50"
+        }
+      },
+      {
+        "id": "A1:PRC-CHECKIN-triggering-EV-MISSED",
+        "source": "A1:PRC-CHECKIN@1.0",
+        "target": "A1:EV-MISSED@1.0",
+        "relation": "triggering",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-51"
+        }
+      },
+      {
+        "id": "A1:BIF-PORTAL-serving-ACT-PATIENT",
+        "source": "A1:BIF-PORTAL@1.0",
+        "target": "A1:ACT-PATIENT@1.0",
+        "relation": "serving",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-55"
+        }
+      },
+      {
+        "id": "A1:ACT-CLINIC-assignment-ROLE-CLINICIAN",
+        "source": "A1:ACT-CLINIC@1.0",
+        "target": "A1:ROLE-CLINICIAN@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA1-35"
+        }
+      }
+    ]
+  }
+}

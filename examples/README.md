@@ -9,6 +9,7 @@ SDEM's core is industry-neutral, and so are its own examples. The banking design
 | You want to | Start with | How |
 |---|---|---|
 | A design without BIAN — any industry | [`0.20/library-holds`](0.20/library-holds/) | `sdem new --workspace workspaces/library --person <you> --example library-holds` |
+| A complete design without BIAN — every layer, 39 approved links, healthcare | [`0.20/clinic-appointments`](0.20/clinic-appointments/) | `sdem new --workspace workspaces/clinic --person <you> --example clinic-appointments` |
 | The metamodel exercised — one relationship per rule inside a layer | [`0.20/reference-structure`](0.20/reference-structure/) | `sdem check --workspace examples/0.20/reference-structure` |
 | Practise bringing in existing designs | [`designs/`](designs/) | a made-up Confluence export: `sdem transform run examples/designs/confluence-folder-export -o work/transform` |
 | An organisation's own rules, standards and patterns | [`profiles/`](profiles/) | profiles to include: `sdem profile include …` |

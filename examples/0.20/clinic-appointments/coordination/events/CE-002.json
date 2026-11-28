@@ -1,0 +1,262 @@
+{
+  "id": "CE-002",
+  "change_set": "CS-002",
+  "layer": "data",
+  "round": 1,
+  "at": "2026-11-28T13:44:08+00:00",
+  "agent": "architect",
+  "person": "jane.architect",
+  "impact": {
+    "records": [
+      {
+        "id": "DA-APPT-START",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DA-APPT-START added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DA-APPT-STATUS",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DA-APPT-STATUS added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DA-PATIENT-PHONE",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DA-PATIENT-PHONE added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DA-PATIENT-REF",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DA-PATIENT-REF added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DD-PATIENT",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DD-PATIENT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DD-SCHED",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DD-SCHED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DE-APPT",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DE-APPT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DE-PATIENT",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DE-PATIENT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DE-REMINDER",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DE-REMINDER added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DE-SLOT",
+        "level": "data",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DE-SLOT added",
+        "rule": "add → design_change_required"
+      }
+    ],
+    "mappings_to_supersede": [],
+    "changed": [
+      "DD-SCHED",
+      "DD-PATIENT",
+      "DE-PATIENT",
+      "DE-APPT",
+      "DE-SLOT",
+      "DE-REMINDER",
+      "DA-PATIENT-REF",
+      "DA-PATIENT-PHONE",
+      "DA-APPT-START",
+      "DA-APPT-STATUS"
+    ],
+    "coverage": {
+      "A1": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A2": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "design_change_required",
+        "related_within_layer": [],
+        "records": [
+          {
+            "id": "DA-APPT-START",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DA-APPT-STATUS",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DA-PATIENT-PHONE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DA-PATIENT-REF",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DD-PATIENT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DD-SCHED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DE-APPT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DE-PATIENT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DE-REMINDER",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DE-SLOT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          }
+        ],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "DE-APPT",
+          "DE-PATIENT",
+          "DE-REMINDER",
+          "DE-SLOT"
+        ],
+        "unmapped_count": 4,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "10 record(s) reached through approved links; the strongest rule gives design_change_required; evidence incomplete: 0 link(s) not approved, 4 record(s) with no approved link where one is expected"
+      },
+      "A3": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A4": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ART-NOTIFY",
+          "ART-PORTAL",
+          "ART-REGISTRY",
+          "ART-SCHED",
+          "DEP-NOTIFY",
+          "DEP-PORTAL",
+          "DEP-REGISTRY",
+          "DEP-SCHED",
+          "NODE-APP",
+          "NODE-DATA",
+          "NODE-EDGE",
+          "SYS-DB",
+          "SYS-MQ",
+          "SYS-RT",
+          "TSV-SMS"
+        ],
+        "unmapped_count": 15,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      }
+    },
+    "basis": {
+      "rules_version": "0.5.0",
+      "files": {
+        "business.json": "fb01969becff969da51a4fa3ce9cda652482931824975535f5e8ff31e88a19d5",
+        "data.json": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+        "application.json": "54170f9a64196f17e377f203112eb74f4744d679ebdd6619b78f9473a64c4823",
+        "technology.json": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c",
+        "mappings.json": "968734aa49bb5c75c5fd6be214905beaa0219a5ad441c511b89a0e3d1232b0e6"
+      },
+      "approved_links": 0,
+      "approved_links_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

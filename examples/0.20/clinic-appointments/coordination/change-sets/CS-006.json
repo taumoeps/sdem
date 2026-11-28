@@ -1,0 +1,32 @@
+{
+  "id": "CS-006",
+  "layer": "business",
+  "reason": "Clinic design: who does what — the gaps sdem status listed",
+  "changes": [],
+  "relationships": {
+    "add": [
+      {
+        "source": "BIF-PORTAL",
+        "kind": "serving",
+        "target": "ACT-PATIENT"
+      },
+      {
+        "source": "ACT-CLINIC",
+        "kind": "assignment",
+        "target": "ROLE-CLINICIAN"
+      }
+    ]
+  },
+  "agent": "architect",
+  "person": "jane.architect",
+  "created_at": "2026-11-28T13:46:16+00:00",
+  "work_items": [],
+  "event": "CE-006",
+  "branch": null,
+  "trigger": "initial",
+  "dataset": {
+    "file": "business.json",
+    "before_sha256": "adf9aeacacd0752c9b4fd4a43e3c48a2725b6fdb0f687bbab3c871a678d0394e",
+    "after_sha256": "f410f7a8e69c89ab1ef7917fdb5db5eb3e15300f9c7e9a1452f4d4e2e61348ad"
+  }
+}

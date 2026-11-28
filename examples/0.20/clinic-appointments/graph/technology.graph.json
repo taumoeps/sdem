@@ -1,0 +1,614 @@
+{
+  "graph": {
+    "id": "sdem:CLINIC-APPOINTMENTS-A3",
+    "type": "sdem.local",
+    "label": "A4 local knowledge graph (CLINIC-APPOINTMENTS-A3)",
+    "directed": true,
+    "metadata": {
+      "sdem_store_version": "1.0",
+      "export_sha256": "a491c75a2fe5a0eb92064278544c8c1b0abe4892f3cfb89179d8775a0f64abc3",
+      "level": "A4",
+      "model_id": "CLINIC-APPOINTMENTS-A3",
+      "model_version": "2026-11-29",
+      "metamodel_version": "0.20.0",
+      "source_system": "SDEM-NEW"
+    },
+    "nodes": {
+      "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD@1.0": {
+        "label": "Cloud — clinic-appointments",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.NetworkZone",
+          "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Cloud zone (level 0), from the hosting template 'Cloud — clinic-appointments' (sdem new --hosting).",
+          "attributes": {
+            "zone_level": 0,
+            "zone_kind": "cloud"
+          }
+        }
+      },
+      "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ@1.0": {
+        "label": "Security zone (DMZ) — cloud (clinic-appointments)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.NetworkZone",
+          "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Security zone (DMZ) zone (level 1), from the hosting template 'Security zone (DMZ) — cloud (clinic-appointments)' (sdem new --hosting).",
+          "attributes": {
+            "zone_level": 1,
+            "zone_kind": "dmz"
+          }
+        }
+      },
+      "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL@1.0": {
+        "label": "Internal network — cloud (clinic-appointments)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.NetworkZone",
+          "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Internal network zone (level 1), from the hosting template 'Internal network — cloud (clinic-appointments)' (sdem new --hosting).",
+          "attributes": {
+            "zone_level": 1,
+            "zone_kind": "internal"
+          }
+        }
+      },
+      "A4:LOC-REGION@1.0": {
+        "label": "Cloud region",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Location",
+          "id": "LOC-REGION",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A made-up cloud region in the clinic's country.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:NODE-APP@1.0": {
+        "label": "Application cluster",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Node",
+          "id": "NODE-APP",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Three nodes running the containers.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:NODE-DATA@1.0": {
+        "label": "Database nodes",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Node",
+          "id": "NODE-DATA",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A primary and a standby.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:NODE-EDGE@1.0": {
+        "label": "Edge gateway",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Node",
+          "id": "NODE-EDGE",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Takes the patients' traffic in.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9",
+            "internet_facing": true
+          }
+        }
+      },
+      "A4:SYS-RT@1.0": {
+        "label": "Container runtime",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.SystemSoftware",
+          "id": "SYS-RT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Runs the clinic's four application components.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "hosts": [
+              "APP-PORTAL",
+              "APP-SCHED",
+              "APP-NOTIFY",
+              "APP-REGISTRY"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:SYS-DB@1.0": {
+        "label": "Relational database",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.SystemSoftware",
+          "id": "SYS-DB",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Holds patients, appointments, schedules and reminders.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:SYS-MQ@1.0": {
+        "label": "Message queue",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.SystemSoftware",
+          "id": "SYS-MQ",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Carries the appointment-booked events.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:TSV-SMS@1.0": {
+        "label": "Text message gateway",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.TechnologyService",
+          "id": "TSV-SMS",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Sends reminders by SMS.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:TIF-HTTPS@1.0": {
+        "label": "Public HTTPS endpoint",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.TechnologyInterface",
+          "id": "TIF-HTTPS",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The portal and the booking API, over HTTPS.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "exposes": [
+              "AIF-BOOKING-API"
+            ],
+            "protocol": "HTTPS",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:ENV-PROD@1.0": {
+        "label": "Production",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.DeploymentEnvironment",
+          "id": "ENV-PROD",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The clinic's live environment.",
+          "attributes": {
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:DEP-PORTAL@1.0": {
+        "label": "Booking portal (production)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Deployment",
+          "id": "DEP-PORTAL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The portal running in production.",
+          "attributes": {
+            "component_id": "APP-PORTAL",
+            "platform_id": "SYS-RT",
+            "environment_id": "ENV-PROD",
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:DEP-SCHED@1.0": {
+        "label": "Scheduling service (production)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Deployment",
+          "id": "DEP-SCHED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The scheduling service running in production.",
+          "attributes": {
+            "component_id": "APP-SCHED",
+            "platform_id": "SYS-RT",
+            "environment_id": "ENV-PROD",
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:DEP-NOTIFY@1.0": {
+        "label": "Notification service (production)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Deployment",
+          "id": "DEP-NOTIFY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The notification service running in production.",
+          "attributes": {
+            "component_id": "APP-NOTIFY",
+            "platform_id": "SYS-RT",
+            "environment_id": "ENV-PROD",
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:DEP-REGISTRY@1.0": {
+        "label": "Patient registry (production)",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Deployment",
+          "id": "DEP-REGISTRY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The registry running in production.",
+          "attributes": {
+            "component_id": "APP-REGISTRY",
+            "platform_id": "SYS-RT",
+            "environment_id": "ENV-PROD",
+            "location": "LOC-REGION",
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:ART-PORTAL@1.0": {
+        "label": "portal image",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Artifact",
+          "id": "ART-PORTAL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The portal's container image.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:ART-SCHED@1.0": {
+        "label": "scheduling image",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Artifact",
+          "id": "ART-SCHED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The scheduling service's container image.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:ART-NOTIFY@1.0": {
+        "label": "notification image",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Artifact",
+          "id": "ART-NOTIFY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The notification service's container image.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      },
+      "A4:ART-REGISTRY@1.0": {
+        "label": "registry image",
+        "metadata": {
+          "level": "A4",
+          "type": "A4.Artifact",
+          "id": "ART-REGISTRY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The registry's container image.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#9"
+          }
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-composition-ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD@1.0",
+        "target": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-39"
+        }
+      },
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-composition-ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD@1.0",
+        "target": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-39"
+        }
+      },
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ-aggregation-NODE-EDGE",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ@1.0",
+        "target": "A4:NODE-EDGE@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-38"
+        }
+      },
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL-aggregation-NODE-APP",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL@1.0",
+        "target": "A4:NODE-APP@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-38"
+        }
+      },
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL-aggregation-NODE-DATA",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL@1.0",
+        "target": "A4:NODE-DATA@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-38"
+        }
+      },
+      {
+        "id": "A4:NODE-APP-assignment-SYS-RT",
+        "source": "A4:NODE-APP@1.0",
+        "target": "A4:SYS-RT@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-04"
+        }
+      },
+      {
+        "id": "A4:NODE-APP-assignment-SYS-MQ",
+        "source": "A4:NODE-APP@1.0",
+        "target": "A4:SYS-MQ@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-04"
+        }
+      },
+      {
+        "id": "A4:NODE-DATA-assignment-SYS-DB",
+        "source": "A4:NODE-DATA@1.0",
+        "target": "A4:SYS-DB@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-04"
+        }
+      },
+      {
+        "id": "A4:NODE-EDGE-composition-TIF-HTTPS",
+        "source": "A4:NODE-EDGE@1.0",
+        "target": "A4:TIF-HTTPS@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-09"
+        }
+      },
+      {
+        "id": "A4:ENV-PROD-aggregation-DEP-PORTAL",
+        "source": "A4:ENV-PROD@1.0",
+        "target": "A4:DEP-PORTAL@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-31"
+        }
+      },
+      {
+        "id": "A4:ENV-PROD-aggregation-DEP-SCHED",
+        "source": "A4:ENV-PROD@1.0",
+        "target": "A4:DEP-SCHED@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-31"
+        }
+      },
+      {
+        "id": "A4:ENV-PROD-aggregation-DEP-NOTIFY",
+        "source": "A4:ENV-PROD@1.0",
+        "target": "A4:DEP-NOTIFY@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-31"
+        }
+      },
+      {
+        "id": "A4:ENV-PROD-aggregation-DEP-REGISTRY",
+        "source": "A4:ENV-PROD@1.0",
+        "target": "A4:DEP-REGISTRY@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-31"
+        }
+      },
+      {
+        "id": "A4:SYS-RT-assignment-DEP-PORTAL",
+        "source": "A4:SYS-RT@1.0",
+        "target": "A4:DEP-PORTAL@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-21"
+        }
+      },
+      {
+        "id": "A4:SYS-RT-assignment-DEP-SCHED",
+        "source": "A4:SYS-RT@1.0",
+        "target": "A4:DEP-SCHED@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-21"
+        }
+      },
+      {
+        "id": "A4:SYS-RT-assignment-DEP-NOTIFY",
+        "source": "A4:SYS-RT@1.0",
+        "target": "A4:DEP-NOTIFY@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-21"
+        }
+      },
+      {
+        "id": "A4:SYS-RT-assignment-DEP-REGISTRY",
+        "source": "A4:SYS-RT@1.0",
+        "target": "A4:DEP-REGISTRY@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-21"
+        }
+      },
+      {
+        "id": "A4:LOC-REGION-aggregation-NODE-APP",
+        "source": "A4:LOC-REGION@1.0",
+        "target": "A4:NODE-APP@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-43"
+        }
+      },
+      {
+        "id": "A4:LOC-REGION-aggregation-NODE-DATA",
+        "source": "A4:LOC-REGION@1.0",
+        "target": "A4:NODE-DATA@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-43"
+        }
+      },
+      {
+        "id": "A4:LOC-REGION-aggregation-NODE-EDGE",
+        "source": "A4:LOC-REGION@1.0",
+        "target": "A4:NODE-EDGE@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-43"
+        }
+      },
+      {
+        "id": "A4:NODE-APP-realization-TSV-SMS",
+        "source": "A4:NODE-APP@1.0",
+        "target": "A4:TSV-SMS@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-08"
+        }
+      },
+      {
+        "id": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD-aggregation-ENV-PROD",
+        "source": "A4:ZONE-CLINIC-APPOINTMENTS-CLOUD@1.0",
+        "target": "A4:ENV-PROD@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-38"
+        }
+      },
+      {
+        "id": "A4:DEP-PORTAL-aggregation-ART-PORTAL",
+        "source": "A4:DEP-PORTAL@1.0",
+        "target": "A4:ART-PORTAL@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-35"
+        }
+      },
+      {
+        "id": "A4:DEP-SCHED-aggregation-ART-SCHED",
+        "source": "A4:DEP-SCHED@1.0",
+        "target": "A4:ART-SCHED@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-35"
+        }
+      },
+      {
+        "id": "A4:DEP-NOTIFY-aggregation-ART-NOTIFY",
+        "source": "A4:DEP-NOTIFY@1.0",
+        "target": "A4:ART-NOTIFY@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-35"
+        }
+      },
+      {
+        "id": "A4:DEP-REGISTRY-aggregation-ART-REGISTRY",
+        "source": "A4:DEP-REGISTRY@1.0",
+        "target": "A4:ART-REGISTRY@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA4-35"
+        }
+      }
+    ]
+  }
+}

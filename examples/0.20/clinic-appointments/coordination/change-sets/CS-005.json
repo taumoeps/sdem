@@ -1,0 +1,84 @@
+{
+  "id": "CS-005",
+  "layer": "technology",
+  "reason": "Clinic design: where each shape sits — the gaps sdem status listed",
+  "changes": [
+    {
+      "op": "update",
+      "record": {
+        "id": "NODE-EDGE",
+        "type": "technology.Node",
+        "version": "1.0",
+        "name": "Edge gateway",
+        "lifecycle_status": "active",
+        "description": "Takes the patients' traffic in.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9",
+          "internet_facing": true
+        }
+      }
+    }
+  ],
+  "relationships": {
+    "add": [
+      {
+        "source": "LOC-REGION",
+        "kind": "aggregation",
+        "target": "NODE-APP"
+      },
+      {
+        "source": "LOC-REGION",
+        "kind": "aggregation",
+        "target": "NODE-DATA"
+      },
+      {
+        "source": "LOC-REGION",
+        "kind": "aggregation",
+        "target": "NODE-EDGE"
+      },
+      {
+        "source": "NODE-APP",
+        "kind": "realization",
+        "target": "TSV-SMS"
+      },
+      {
+        "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+        "kind": "aggregation",
+        "target": "ENV-PROD"
+      },
+      {
+        "source": "DEP-PORTAL",
+        "kind": "aggregation",
+        "target": "ART-PORTAL"
+      },
+      {
+        "source": "DEP-SCHED",
+        "kind": "aggregation",
+        "target": "ART-SCHED"
+      },
+      {
+        "source": "DEP-NOTIFY",
+        "kind": "aggregation",
+        "target": "ART-NOTIFY"
+      },
+      {
+        "source": "DEP-REGISTRY",
+        "kind": "aggregation",
+        "target": "ART-REGISTRY"
+      }
+    ]
+  },
+  "agent": "architect",
+  "person": "jane.architect",
+  "created_at": "2026-11-28T13:46:16+00:00",
+  "work_items": [],
+  "event": "CE-005",
+  "branch": null,
+  "trigger": "initial",
+  "dataset": {
+    "file": "technology.json",
+    "before_sha256": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c",
+    "after_sha256": "a491c75a2fe5a0eb92064278544c8c1b0abe4892f3cfb89179d8775a0f64abc3"
+  }
+}

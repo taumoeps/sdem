@@ -18,7 +18,7 @@ Generated from the records by `python -m sdem.spec`; the test suite checks it is
 
 ## 2. Vocabulary — the entity catalogue
 
-36 entities across four levels (`metamodel/a1…a4-*.json`), each with public provenance (README › *Reference architecture provenance*). By standard: ArchiMate 27, SDEM extension 6, BIAN 2, TOGAF 1. **The entity ID is its type string** (e.g. `A3.ApplicationComponent`); every mapping, relationship row and architecture dataset instance refers to it by that string.
+36 entities across four levels (`metamodel/a1…a4-*.json`), each with public provenance (README › *Reference architecture provenance*). By standard: ArchiMate 27, SDEM extension 7, BIAN 1, TOGAF 1. **The entity ID is its type string** (e.g. `A3.ApplicationComponent`); every mapping, relationship row and architecture dataset instance refers to it by that string.
 
 | ID | Level | Kind | Extends | Reference concept |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Generated from the records by `python -m sdem.spec`; the test suite checks it is
 | `A3.ApplicationService` | A3 | concrete | — | ArchiMate 3.2: Application Service |
 | `A3.ApplicationInterface` | A3 | concrete | — | ArchiMate 3.2: Application Interface |
 | `A3.ApplicationFunction` | A3 | concrete | — | ArchiMate 3.2: Application Function |
-| `A3.APIOperation` | A3 | concrete | — | BIAN Semantic API: Service Operation (API) |
+| `A3.APIOperation` | A3 | concrete | — | OpenAPI Specification: Operation Object |
 | `A3.DataEntity` | A3 | concrete | — | ArchiMate 3.2: Data Object |
 | `A3.Event` | A3 | concrete | — | ArchiMate 3.2: Application Event |
 | `A3.SolutionBuildingBlock` | A3 | concrete | — | TOGAF: Solution Building Block |

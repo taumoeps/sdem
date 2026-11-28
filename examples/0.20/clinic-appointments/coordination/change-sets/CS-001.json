@@ -1,0 +1,385 @@
+{
+  "id": "CS-001",
+  "layer": "technology",
+  "reason": "The clinic design — technology (made-up data)",
+  "changes": [
+    {
+      "op": "add",
+      "record": {
+        "id": "LOC-REGION",
+        "type": "technology.Location",
+        "version": "1.0",
+        "name": "Cloud region",
+        "lifecycle_status": "active",
+        "description": "A made-up cloud region in the clinic's country.",
+        "attributes": {
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "NODE-APP",
+        "type": "technology.Node",
+        "version": "1.0",
+        "name": "Application cluster",
+        "lifecycle_status": "active",
+        "description": "Three nodes running the containers.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "NODE-DATA",
+        "type": "technology.Node",
+        "version": "1.0",
+        "name": "Database nodes",
+        "lifecycle_status": "active",
+        "description": "A primary and a standby.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "NODE-EDGE",
+        "type": "technology.Node",
+        "version": "1.0",
+        "name": "Edge gateway",
+        "lifecycle_status": "active",
+        "description": "Takes the patients' traffic in.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "SYS-RT",
+        "type": "technology.SystemSoftware",
+        "version": "1.0",
+        "name": "Container runtime",
+        "lifecycle_status": "active",
+        "description": "Runs the clinic's four application components.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "hosts": [
+            "APP-PORTAL",
+            "APP-SCHED",
+            "APP-NOTIFY",
+            "APP-REGISTRY"
+          ],
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "SYS-DB",
+        "type": "technology.SystemSoftware",
+        "version": "1.0",
+        "name": "Relational database",
+        "lifecycle_status": "active",
+        "description": "Holds patients, appointments, schedules and reminders.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "SYS-MQ",
+        "type": "technology.SystemSoftware",
+        "version": "1.0",
+        "name": "Message queue",
+        "lifecycle_status": "active",
+        "description": "Carries the appointment-booked events.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "TSV-SMS",
+        "type": "technology.TechnologyService",
+        "version": "1.0",
+        "name": "Text message gateway",
+        "lifecycle_status": "active",
+        "description": "Sends reminders by SMS.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "TIF-HTTPS",
+        "type": "technology.TechnologyInterface",
+        "version": "1.0",
+        "name": "Public HTTPS endpoint",
+        "lifecycle_status": "active",
+        "description": "The portal and the booking API, over HTTPS.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "exposes": [
+            "AIF-BOOKING-API"
+          ],
+          "protocol": "HTTPS",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "ENV-PROD",
+        "type": "technology.DeploymentEnvironment",
+        "version": "1.0",
+        "name": "Production",
+        "lifecycle_status": "active",
+        "description": "The clinic's live environment.",
+        "attributes": {
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "DEP-PORTAL",
+        "type": "technology.Deployment",
+        "version": "1.0",
+        "name": "Booking portal (production)",
+        "lifecycle_status": "active",
+        "description": "The portal running in production.",
+        "attributes": {
+          "component_id": "APP-PORTAL",
+          "platform_id": "SYS-RT",
+          "environment_id": "ENV-PROD",
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "DEP-SCHED",
+        "type": "technology.Deployment",
+        "version": "1.0",
+        "name": "Scheduling service (production)",
+        "lifecycle_status": "active",
+        "description": "The scheduling service running in production.",
+        "attributes": {
+          "component_id": "APP-SCHED",
+          "platform_id": "SYS-RT",
+          "environment_id": "ENV-PROD",
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "DEP-NOTIFY",
+        "type": "technology.Deployment",
+        "version": "1.0",
+        "name": "Notification service (production)",
+        "lifecycle_status": "active",
+        "description": "The notification service running in production.",
+        "attributes": {
+          "component_id": "APP-NOTIFY",
+          "platform_id": "SYS-RT",
+          "environment_id": "ENV-PROD",
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "DEP-REGISTRY",
+        "type": "technology.Deployment",
+        "version": "1.0",
+        "name": "Patient registry (production)",
+        "lifecycle_status": "active",
+        "description": "The registry running in production.",
+        "attributes": {
+          "component_id": "APP-REGISTRY",
+          "platform_id": "SYS-RT",
+          "environment_id": "ENV-PROD",
+          "location": "LOC-REGION",
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "ART-PORTAL",
+        "type": "technology.Artifact",
+        "version": "1.0",
+        "name": "portal image",
+        "lifecycle_status": "active",
+        "description": "The portal's container image.",
+        "attributes": {
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "ART-SCHED",
+        "type": "technology.Artifact",
+        "version": "1.0",
+        "name": "scheduling image",
+        "lifecycle_status": "active",
+        "description": "The scheduling service's container image.",
+        "attributes": {
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "ART-NOTIFY",
+        "type": "technology.Artifact",
+        "version": "1.0",
+        "name": "notification image",
+        "lifecycle_status": "active",
+        "description": "The notification service's container image.",
+        "attributes": {
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    },
+    {
+      "op": "add",
+      "record": {
+        "id": "ART-REGISTRY",
+        "type": "technology.Artifact",
+        "version": "1.0",
+        "name": "registry image",
+        "lifecycle_status": "active",
+        "description": "The registry's container image.",
+        "attributes": {
+          "source_id": "document:CLINIC-DESIGN.md#9"
+        }
+      }
+    }
+  ],
+  "relationships": {
+    "add": [
+      {
+        "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+        "kind": "aggregation",
+        "target": "NODE-EDGE"
+      },
+      {
+        "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL",
+        "kind": "aggregation",
+        "target": "NODE-APP"
+      },
+      {
+        "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL",
+        "kind": "aggregation",
+        "target": "NODE-DATA"
+      },
+      {
+        "source": "NODE-APP",
+        "kind": "assignment",
+        "target": "SYS-RT"
+      },
+      {
+        "source": "NODE-APP",
+        "kind": "assignment",
+        "target": "SYS-MQ"
+      },
+      {
+        "source": "NODE-DATA",
+        "kind": "assignment",
+        "target": "SYS-DB"
+      },
+      {
+        "source": "NODE-EDGE",
+        "kind": "composition",
+        "target": "TIF-HTTPS"
+      },
+      {
+        "source": "ENV-PROD",
+        "kind": "aggregation",
+        "target": "DEP-PORTAL"
+      },
+      {
+        "source": "ENV-PROD",
+        "kind": "aggregation",
+        "target": "DEP-SCHED"
+      },
+      {
+        "source": "ENV-PROD",
+        "kind": "aggregation",
+        "target": "DEP-NOTIFY"
+      },
+      {
+        "source": "ENV-PROD",
+        "kind": "aggregation",
+        "target": "DEP-REGISTRY"
+      },
+      {
+        "source": "SYS-RT",
+        "kind": "assignment",
+        "target": "DEP-PORTAL"
+      },
+      {
+        "source": "SYS-RT",
+        "kind": "assignment",
+        "target": "DEP-SCHED"
+      },
+      {
+        "source": "SYS-RT",
+        "kind": "assignment",
+        "target": "DEP-NOTIFY"
+      },
+      {
+        "source": "SYS-RT",
+        "kind": "assignment",
+        "target": "DEP-REGISTRY"
+      }
+    ]
+  },
+  "agent": "architect",
+  "person": "jane.architect",
+  "created_at": "2026-11-28T13:44:07+00:00",
+  "work_items": [],
+  "event": "CE-001",
+  "branch": null,
+  "trigger": "initial",
+  "dataset": {
+    "file": "technology.json",
+    "before_sha256": "a88917588a8bdfb66fdf4dd88e143ec36721d86f620ec0a71020ee841a21a046",
+    "after_sha256": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c"
+  }
+}

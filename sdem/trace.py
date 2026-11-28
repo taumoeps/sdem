@@ -45,16 +45,17 @@ def walk(edges, start, direction='down'):
     """
     ents = known_entities(edges)
     forward = direction == 'down'
-    def node(eid, seen):
+    def node(eid, seen, came=frozenset()):
         here = {'id': eid, 'type': (ents.get(eid) or {}).get('type'), 'children': []}
         taken = {}
         for e in edges:
             a, b = (e['source'], e['target']) if forward else (e['target'], e['source'])
             if a['id'] == eid and b['id'] not in seen:
+                if e.get('once') and ((e.get('fresh') and e['once'] in came) or e['once'] + '+' in came): continue   # FT-16: after the new hop, no other of its kind; the new hop never after one
                 key = (e['relationship'], b['id'])
                 if key in taken:   # same arrow recorded more than once (e.g. approved + proposed): one hop, all ids
                     taken[key]['via'].setdefault('also', []).append(e['mapping_id']); continue
-                child = {'via': dict(e), 'node': node(b['id'], seen | {b['id']})}
+                child = {'via': {k: v for k, v in e.items() if k not in ('once', 'fresh')}, 'node': node(b['id'], seen | {b['id']}, came | ({e['once']} if e.get('once') else frozenset()) | ({e['once'] + '+'} if e.get('fresh') else frozenset()))}
                 taken[key] = child; here['children'].append(child)
         return here
     return node(start, {start})

@@ -1,0 +1,321 @@
+{
+  "id": "CE-003",
+  "change_set": "CS-003",
+  "layer": "application",
+  "round": 1,
+  "at": "2026-11-28T13:44:08+00:00",
+  "agent": "architect",
+  "person": "jane.architect",
+  "impact": {
+    "records": [
+      {
+        "id": "AIF-BOOKING-API",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "AIF-BOOKING-API added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APF-SLOTS",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APF-SLOTS added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "API-APPT-CANCEL",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "API-APPT-CANCEL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "API-APPT-CREATE",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "API-APPT-CREATE added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "API-SLOTS-LIST",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "API-SLOTS-LIST added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APP-NOTIFY",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APP-NOTIFY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APP-PORTAL",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APP-PORTAL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APP-REGISTRY",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APP-REGISTRY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APP-SCHED",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APP-SCHED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APS-BOOK",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APS-BOOK added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APS-REGISTER",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APS-REGISTER added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "APS-REMIND",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "APS-REMIND added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "EVA-BOOKED",
+        "level": "application",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "EVA-BOOKED added",
+        "rule": "add → design_change_required"
+      }
+    ],
+    "mappings_to_supersede": [],
+    "changed": [
+      "APP-PORTAL",
+      "APP-SCHED",
+      "APP-NOTIFY",
+      "APP-REGISTRY",
+      "APS-BOOK",
+      "APS-REMIND",
+      "APS-REGISTER",
+      "APF-SLOTS",
+      "AIF-BOOKING-API",
+      "API-SLOTS-LIST",
+      "API-APPT-CREATE",
+      "API-APPT-CANCEL",
+      "EVA-BOOKED"
+    ],
+    "coverage": {
+      "A1": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A2": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "DE-APPT",
+          "DE-PATIENT",
+          "DE-REMINDER",
+          "DE-SLOT"
+        ],
+        "unmapped_count": 4,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      },
+      "A3": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "design_change_required",
+        "related_within_layer": [],
+        "records": [
+          {
+            "id": "AIF-BOOKING-API",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APF-SLOTS",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "API-APPT-CANCEL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "API-APPT-CREATE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "API-SLOTS-LIST",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APP-NOTIFY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APP-PORTAL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APP-REGISTRY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APP-SCHED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APS-BOOK",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APS-REGISTER",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "APS-REMIND",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "EVA-BOOKED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          }
+        ],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "AIF-BOOKING-API",
+          "APF-SLOTS",
+          "API-APPT-CANCEL",
+          "API-APPT-CREATE",
+          "API-SLOTS-LIST",
+          "APP-NOTIFY",
+          "APP-PORTAL",
+          "APP-REGISTRY",
+          "APP-SCHED",
+          "APS-BOOK",
+          "APS-REGISTER",
+          "APS-REMIND",
+          "EVA-BOOKED"
+        ],
+        "unmapped_count": 13,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "13 record(s) reached through approved links; the strongest rule gives design_change_required; evidence incomplete: 0 link(s) not approved, 13 record(s) with no approved link where one is expected"
+      },
+      "A4": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ART-NOTIFY",
+          "ART-PORTAL",
+          "ART-REGISTRY",
+          "ART-SCHED",
+          "DEP-NOTIFY",
+          "DEP-PORTAL",
+          "DEP-REGISTRY",
+          "DEP-SCHED",
+          "NODE-APP",
+          "NODE-DATA",
+          "NODE-EDGE",
+          "SYS-DB",
+          "SYS-MQ",
+          "SYS-RT",
+          "TSV-SMS"
+        ],
+        "unmapped_count": 15,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      }
+    },
+    "basis": {
+      "rules_version": "0.5.0",
+      "files": {
+        "business.json": "fb01969becff969da51a4fa3ce9cda652482931824975535f5e8ff31e88a19d5",
+        "data.json": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+        "application.json": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3",
+        "technology.json": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c",
+        "mappings.json": "968734aa49bb5c75c5fd6be214905beaa0219a5ad441c511b89a0e3d1232b0e6"
+      },
+      "approved_links": 0,
+      "approved_links_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

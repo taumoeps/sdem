@@ -1,0 +1,388 @@
+{
+  "graph": {
+    "id": "sdem:CLINIC-APPOINTMENTS-A2",
+    "type": "sdem.local",
+    "label": "A3 local knowledge graph (CLINIC-APPOINTMENTS-A2)",
+    "directed": true,
+    "metadata": {
+      "sdem_store_version": "1.0",
+      "export_sha256": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3",
+      "level": "A3",
+      "model_id": "CLINIC-APPOINTMENTS-A2",
+      "model_version": "2026-11-29",
+      "metamodel_version": "0.20.0",
+      "source_system": "SDEM-NEW"
+    },
+    "nodes": {
+      "A3:APP-PORTAL@1.0": {
+        "label": "Booking portal",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationComponent",
+          "id": "APP-PORTAL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The patients' web pages for booking.",
+          "attributes": {
+            "deployed_on": [
+              "SYS-RT"
+            ],
+            "deployed_as": [
+              "DEP-PORTAL"
+            ],
+            "built_as": [
+              "ART-PORTAL"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APP-SCHED@1.0": {
+        "label": "Scheduling service",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationComponent",
+          "id": "APP-SCHED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Holds schedules and appointments.",
+          "attributes": {
+            "deployed_on": [
+              "SYS-RT"
+            ],
+            "deployed_as": [
+              "DEP-SCHED"
+            ],
+            "built_as": [
+              "ART-SCHED"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APP-NOTIFY@1.0": {
+        "label": "Notification service",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationComponent",
+          "id": "APP-NOTIFY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Sends reminders by text message.",
+          "attributes": {
+            "deployed_on": [
+              "SYS-RT"
+            ],
+            "deployed_as": [
+              "DEP-NOTIFY"
+            ],
+            "built_as": [
+              "ART-NOTIFY"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APP-REGISTRY@1.0": {
+        "label": "Patient registry",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationComponent",
+          "id": "APP-REGISTRY",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The clinic's list of patients.",
+          "attributes": {
+            "deployed_on": [
+              "SYS-RT"
+            ],
+            "deployed_as": [
+              "DEP-REGISTRY"
+            ],
+            "built_as": [
+              "ART-REGISTRY"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APS-BOOK@1.0": {
+        "label": "Appointment booking",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationService",
+          "id": "APS-BOOK",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Find free times, book, change and cancel.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APS-REMIND@1.0": {
+        "label": "Reminder sending",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationService",
+          "id": "APS-REMIND",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Sends the day-before reminder.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APS-REGISTER@1.0": {
+        "label": "Patient lookup and registration",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationService",
+          "id": "APS-REGISTER",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Finds a patient or registers a new one.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:APF-SLOTS@1.0": {
+        "label": "Slot allocation",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationFunction",
+          "id": "APF-SLOTS",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Works out which times are free.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#7"
+          }
+        }
+      },
+      "A3:AIF-BOOKING-API@1.0": {
+        "label": "Booking API",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.ApplicationInterface",
+          "id": "AIF-BOOKING-API",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Used by the portal and the front desk.",
+          "attributes": {
+            "protocol": "HTTPS",
+            "source_id": "document:CLINIC-DESIGN.md#8"
+          }
+        }
+      },
+      "A3:API-SLOTS-LIST@1.0": {
+        "label": "List free times",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.APIOperation",
+          "id": "API-SLOTS-LIST",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Free times for a clinician and a day.",
+          "attributes": {
+            "method": "GET",
+            "path": "/slots",
+            "payload_fields": [
+              "clinician_reference",
+              "day"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#8"
+          }
+        }
+      },
+      "A3:API-APPT-CREATE@1.0": {
+        "label": "Book an appointment",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.APIOperation",
+          "id": "API-APPT-CREATE",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Holds a free time for a patient.",
+          "attributes": {
+            "method": "POST",
+            "path": "/appointments",
+            "payload_fields": [
+              "patient_reference",
+              "clinician_reference",
+              "starts_at"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#8"
+          }
+        }
+      },
+      "A3:API-APPT-CANCEL@1.0": {
+        "label": "Cancel an appointment",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.APIOperation",
+          "id": "API-APPT-CANCEL",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Frees the time again.",
+          "attributes": {
+            "method": "DELETE",
+            "path": "/appointments/{id}",
+            "payload_fields": [
+              "appointment_reference"
+            ],
+            "source_id": "document:CLINIC-DESIGN.md#8"
+          }
+        }
+      },
+      "A3:EVA-BOOKED@1.0": {
+        "label": "Appointment booked",
+        "metadata": {
+          "level": "A3",
+          "type": "A3.Event",
+          "id": "EVA-BOOKED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Raised when a time is held; the notification service listens.",
+          "attributes": {
+            "source_id": "document:CLINIC-DESIGN.md#8"
+          }
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "A3:APP-SCHED-realization-APS-BOOK",
+        "source": "A3:APP-SCHED@1.0",
+        "target": "A3:APS-BOOK@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-06"
+        }
+      },
+      {
+        "id": "A3:APP-NOTIFY-realization-APS-REMIND",
+        "source": "A3:APP-NOTIFY@1.0",
+        "target": "A3:APS-REMIND@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-06"
+        }
+      },
+      {
+        "id": "A3:APP-REGISTRY-realization-APS-REGISTER",
+        "source": "A3:APP-REGISTRY@1.0",
+        "target": "A3:APS-REGISTER@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-06"
+        }
+      },
+      {
+        "id": "A3:APP-SCHED-assignment-APF-SLOTS",
+        "source": "A3:APP-SCHED@1.0",
+        "target": "A3:APF-SLOTS@1.0",
+        "relation": "assignment",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-04"
+        }
+      },
+      {
+        "id": "A3:APF-SLOTS-realization-APS-BOOK",
+        "source": "A3:APF-SLOTS@1.0",
+        "target": "A3:APS-BOOK@1.0",
+        "relation": "realization",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-05"
+        }
+      },
+      {
+        "id": "A3:APP-SCHED-composition-AIF-BOOKING-API",
+        "source": "A3:APP-SCHED@1.0",
+        "target": "A3:AIF-BOOKING-API@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-03"
+        }
+      },
+      {
+        "id": "A3:AIF-BOOKING-API-composition-API-SLOTS-LIST",
+        "source": "A3:AIF-BOOKING-API@1.0",
+        "target": "A3:API-SLOTS-LIST@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-27"
+        }
+      },
+      {
+        "id": "A3:AIF-BOOKING-API-composition-API-APPT-CREATE",
+        "source": "A3:AIF-BOOKING-API@1.0",
+        "target": "A3:API-APPT-CREATE@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-27"
+        }
+      },
+      {
+        "id": "A3:AIF-BOOKING-API-composition-API-APPT-CANCEL",
+        "source": "A3:AIF-BOOKING-API@1.0",
+        "target": "A3:API-APPT-CANCEL@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-27"
+        }
+      },
+      {
+        "id": "A3:APS-BOOK-serving-APP-PORTAL",
+        "source": "A3:APS-BOOK@1.0",
+        "target": "A3:APP-PORTAL@1.0",
+        "relation": "serving",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-08"
+        }
+      },
+      {
+        "id": "A3:APP-SCHED-triggering-EVA-BOOKED",
+        "source": "A3:APP-SCHED@1.0",
+        "target": "A3:EVA-BOOKED@1.0",
+        "relation": "triggering",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-22"
+        }
+      },
+      {
+        "id": "A3:EVA-BOOKED-triggering-APP-NOTIFY",
+        "source": "A3:EVA-BOOKED@1.0",
+        "target": "A3:APP-NOTIFY@1.0",
+        "relation": "triggering",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-25"
+        }
+      },
+      {
+        "id": "A3:APS-REGISTER-serving-APP-SCHED",
+        "source": "A3:APS-REGISTER@1.0",
+        "target": "A3:APP-SCHED@1.0",
+        "relation": "serving",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-08"
+        }
+      }
+    ]
+  }
+}

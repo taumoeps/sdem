@@ -632,6 +632,17 @@
       "deprecations": [],
       "actions": [],
       "summary": "sdem status gives each verdict apart — integrity, conformance, completeness, maturity, security, approval (CPL-21); the user documents describe the core as it is: no document says SDEM ships BIAN, the metamodel guide's figures are the core's own and a test keeps them so (BX-17); the licence files say SDEM contains no BIAN content."
+    },
+    {
+      "version": "0.22.2",
+      "date": "2026-11-29",
+      "kind": "patch",
+      "metamodel": "0.20.0",
+      "migration": null,
+      "breaking": [],
+      "deprecations": [],
+      "actions": [],
+      "summary": "The trace follows an application to the data it uses (FT-16): a design without BIAN connects its business to its data, and every record of the new clinic example reaches every layer; a banking design's traces gain those paths, none loses one. A second design without BIAN ships with SDEM (sdem new --example clinic-appointments). The API operation type cites OpenAPI, not BIAN."
     }
   ]
 }

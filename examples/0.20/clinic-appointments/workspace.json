@@ -1,0 +1,33 @@
+{
+  "format": "sdem-workspace/1",
+  "name": "clinic-appointments",
+  "created": "2026-11-29",
+  "created_by": "jane.architect",
+  "bian": {
+    "catalogue": null,
+    "source": "not used — a core design: business connects to applications directly (SERVED_BY, REALIZED_BY); sdem new --with bian starts a BIAN one",
+    "selection": "none",
+    "service_domains": 0
+  },
+  "hosting": {
+    "template": "cloud",
+    "zones": [
+      "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+      "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+      "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL"
+    ]
+  },
+  "profile": {
+    "file": "sdem-profile.json",
+    "from": "sdem",
+    "name": "clinic-appointments",
+    "version": 1
+  },
+  "names": "ids",
+  "migrated": {
+    "to": "0.20",
+    "at": "2026-11-29",
+    "by": "jane.architect",
+    "backup": ".sdem-backup-0.20"
+  }
+}

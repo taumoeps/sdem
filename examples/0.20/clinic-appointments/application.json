@@ -1,0 +1,274 @@
+{
+  "level": "application",
+  "model_id": "CLINIC-APPOINTMENTS-A2",
+  "model_version": "2026-11-29",
+  "metamodel_version": "0.20.0",
+  "source_system": "SDEM-NEW",
+  "instances": [
+    {
+      "id": "APP-PORTAL",
+      "type": "application.ApplicationComponent",
+      "version": "1.0",
+      "name": "Booking portal",
+      "lifecycle_status": "active",
+      "description": "The patients' web pages for booking.",
+      "attributes": {
+        "deployed_on": [
+          "SYS-RT"
+        ],
+        "deployed_as": [
+          "DEP-PORTAL"
+        ],
+        "built_as": [
+          "ART-PORTAL"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APP-SCHED",
+      "type": "application.ApplicationComponent",
+      "version": "1.0",
+      "name": "Scheduling service",
+      "lifecycle_status": "active",
+      "description": "Holds schedules and appointments.",
+      "attributes": {
+        "deployed_on": [
+          "SYS-RT"
+        ],
+        "deployed_as": [
+          "DEP-SCHED"
+        ],
+        "built_as": [
+          "ART-SCHED"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APP-NOTIFY",
+      "type": "application.ApplicationComponent",
+      "version": "1.0",
+      "name": "Notification service",
+      "lifecycle_status": "active",
+      "description": "Sends reminders by text message.",
+      "attributes": {
+        "deployed_on": [
+          "SYS-RT"
+        ],
+        "deployed_as": [
+          "DEP-NOTIFY"
+        ],
+        "built_as": [
+          "ART-NOTIFY"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APP-REGISTRY",
+      "type": "application.ApplicationComponent",
+      "version": "1.0",
+      "name": "Patient registry",
+      "lifecycle_status": "active",
+      "description": "The clinic's list of patients.",
+      "attributes": {
+        "deployed_on": [
+          "SYS-RT"
+        ],
+        "deployed_as": [
+          "DEP-REGISTRY"
+        ],
+        "built_as": [
+          "ART-REGISTRY"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APS-BOOK",
+      "type": "application.ApplicationService",
+      "version": "1.0",
+      "name": "Appointment booking",
+      "lifecycle_status": "active",
+      "description": "Find free times, book, change and cancel.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APS-REMIND",
+      "type": "application.ApplicationService",
+      "version": "1.0",
+      "name": "Reminder sending",
+      "lifecycle_status": "active",
+      "description": "Sends the day-before reminder.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APS-REGISTER",
+      "type": "application.ApplicationService",
+      "version": "1.0",
+      "name": "Patient lookup and registration",
+      "lifecycle_status": "active",
+      "description": "Finds a patient or registers a new one.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "APF-SLOTS",
+      "type": "application.ApplicationFunction",
+      "version": "1.0",
+      "name": "Slot allocation",
+      "lifecycle_status": "active",
+      "description": "Works out which times are free.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#7"
+      }
+    },
+    {
+      "id": "AIF-BOOKING-API",
+      "type": "application.ApplicationInterface",
+      "version": "1.0",
+      "name": "Booking API",
+      "lifecycle_status": "active",
+      "description": "Used by the portal and the front desk.",
+      "attributes": {
+        "protocol": "HTTPS",
+        "source_id": "document:CLINIC-DESIGN.md#8"
+      }
+    },
+    {
+      "id": "API-SLOTS-LIST",
+      "type": "application.APIOperation",
+      "version": "1.0",
+      "name": "List free times",
+      "lifecycle_status": "active",
+      "description": "Free times for a clinician and a day.",
+      "attributes": {
+        "method": "GET",
+        "path": "/slots",
+        "payload_fields": [
+          "clinician_reference",
+          "day"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#8"
+      }
+    },
+    {
+      "id": "API-APPT-CREATE",
+      "type": "application.APIOperation",
+      "version": "1.0",
+      "name": "Book an appointment",
+      "lifecycle_status": "active",
+      "description": "Holds a free time for a patient.",
+      "attributes": {
+        "method": "POST",
+        "path": "/appointments",
+        "payload_fields": [
+          "patient_reference",
+          "clinician_reference",
+          "starts_at"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#8"
+      }
+    },
+    {
+      "id": "API-APPT-CANCEL",
+      "type": "application.APIOperation",
+      "version": "1.0",
+      "name": "Cancel an appointment",
+      "lifecycle_status": "active",
+      "description": "Frees the time again.",
+      "attributes": {
+        "method": "DELETE",
+        "path": "/appointments/{id}",
+        "payload_fields": [
+          "appointment_reference"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#8"
+      }
+    },
+    {
+      "id": "EVA-BOOKED",
+      "type": "application.Event",
+      "version": "1.0",
+      "name": "Appointment booked",
+      "lifecycle_status": "active",
+      "description": "Raised when a time is held; the notification service listens.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#8"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "APP-SCHED",
+      "kind": "realization",
+      "target": "APS-BOOK"
+    },
+    {
+      "source": "APP-NOTIFY",
+      "kind": "realization",
+      "target": "APS-REMIND"
+    },
+    {
+      "source": "APP-REGISTRY",
+      "kind": "realization",
+      "target": "APS-REGISTER"
+    },
+    {
+      "source": "APP-SCHED",
+      "kind": "assignment",
+      "target": "APF-SLOTS"
+    },
+    {
+      "source": "APF-SLOTS",
+      "kind": "realization",
+      "target": "APS-BOOK"
+    },
+    {
+      "source": "APP-SCHED",
+      "kind": "composition",
+      "target": "AIF-BOOKING-API"
+    },
+    {
+      "source": "AIF-BOOKING-API",
+      "kind": "composition",
+      "target": "API-SLOTS-LIST"
+    },
+    {
+      "source": "AIF-BOOKING-API",
+      "kind": "composition",
+      "target": "API-APPT-CREATE"
+    },
+    {
+      "source": "AIF-BOOKING-API",
+      "kind": "composition",
+      "target": "API-APPT-CANCEL"
+    },
+    {
+      "source": "APS-BOOK",
+      "kind": "serving",
+      "target": "APP-PORTAL"
+    },
+    {
+      "source": "APP-SCHED",
+      "kind": "triggering",
+      "target": "EVA-BOOKED"
+    },
+    {
+      "source": "EVA-BOOKED",
+      "kind": "triggering",
+      "target": "APP-NOTIFY"
+    },
+    {
+      "source": "APS-REGISTER",
+      "kind": "serving",
+      "target": "APP-SCHED"
+    }
+  ]
+}

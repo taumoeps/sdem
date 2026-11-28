@@ -1,0 +1,57 @@
+{
+  "level": "technology",
+  "model_id": "CLINIC-APPOINTMENTS-A3",
+  "model_version": "2026-11-29",
+  "metamodel_version": "0.20.0",
+  "source_system": "SDEM-NEW",
+  "instances": [
+    {
+      "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+      "type": "technology.NetworkZone",
+      "version": "1.0",
+      "name": "Cloud — clinic-appointments",
+      "lifecycle_status": "active",
+      "description": "Cloud zone (level 0), from the hosting template 'Cloud — clinic-appointments' (sdem new --hosting).",
+      "attributes": {
+        "zone_level": 0,
+        "zone_kind": "cloud"
+      }
+    },
+    {
+      "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+      "type": "technology.NetworkZone",
+      "version": "1.0",
+      "name": "Security zone (DMZ) — cloud (clinic-appointments)",
+      "lifecycle_status": "active",
+      "description": "Security zone (DMZ) zone (level 1), from the hosting template 'Security zone (DMZ) — cloud (clinic-appointments)' (sdem new --hosting).",
+      "attributes": {
+        "zone_level": 1,
+        "zone_kind": "dmz"
+      }
+    },
+    {
+      "id": "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL",
+      "type": "technology.NetworkZone",
+      "version": "1.0",
+      "name": "Internal network — cloud (clinic-appointments)",
+      "lifecycle_status": "active",
+      "description": "Internal network zone (level 1), from the hosting template 'Internal network — cloud (clinic-appointments)' (sdem new --hosting).",
+      "attributes": {
+        "zone_level": 1,
+        "zone_kind": "internal"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+      "kind": "composition",
+      "target": "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ"
+    },
+    {
+      "source": "ZONE-CLINIC-APPOINTMENTS-CLOUD",
+      "kind": "composition",
+      "target": "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL"
+    }
+  ]
+}

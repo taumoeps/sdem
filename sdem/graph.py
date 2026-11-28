@@ -425,8 +425,16 @@ class FederatedGraph:
         from . import profile as _p
         return any(x.get('relationship') == rel and x.get('trace') == 'through' for x in ((_p.ACTIVE or {}).get('link_types') or []))
 
+    def walked(self, edges):
+        """FT-16: an application element and the data it uses — ACCESSED_BY walked both ways (the element reaches its data as ACCESSES),
+        each marked (sdem.trace.walk: `once`, `fresh`): a path that takes the new hop takes no other access link, and never takes it after one — so every path there was is still there, and none runs from one application to another through their data."""
+        acc = [e for e in edges if e.get('relationship') == 'ACCESSED_BY']
+        if not acc: return edges
+        return [({**e, 'once': 'access'} if e.get('relationship') == 'ACCESSED_BY' else e) for e in edges] + \
+               [{**e, 'source': e['target'], 'target': e['source'], 'relationship': 'ACCESSES', 'once': 'access', 'fresh': True} for e in acc]
+
     def trace(self, start, direction='down', statuses=('approved',), follow_composition=False, _design_only=False, _seen=None):
-        edges = self.edges(statuses) + self.network_edges()
+        edges = (self.walked(self.edges(statuses)) if follow_composition else self.edges(statuses)) + self.network_edges()   # FT-16 in the full trace; --direct-only is the approved links alone (FT-03)
         if _design_only: edges = [e for e in edges if not (self.across(e['source']['id']) or self.across(e['target']['id']))]   # FT-09: never on into another control or threat
         if follow_composition and self.across(start):
             # FT-09: a security record is about the design records it links to: its trace is theirs, each traced as if it were the one asked
@@ -453,8 +461,9 @@ class FederatedGraph:
                 virtual.append({'mapping_id': 'composition', 'relationship': rel, 'status': 'structural', 'baseline_id': None, 'source': src, 'target': tgt})
             while frontier:
                 n, how = frontier.pop()
-                if (n, how == 'climb') in seen: continue
-                seen.add((n, how == 'climb'))
+                mode = 'climb' if how == 'climb' else 'open' if how in ('start', 'down', 'served') else 'reached'   # FT-16: a record reached first one way is still opened when a path that opens it arrives
+                if (n, mode) in seen: continue
+                seen.add((n, mode))
                 for e in edges:
                     a, b = (e['source'], e['target']) if direction == 'down' else (e['target'], e['source'])
                     if a['id'] == n: frontier.append((b['id'], 'cross'))

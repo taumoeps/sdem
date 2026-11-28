@@ -1,0 +1,17 @@
+{
+  "id": "GD-20261128T134432-47eb3d",
+  "kind": "approve_link",
+  "subject": "MAP-001",
+  "named_person": "jane.architect",
+  "at": "2026-11-28T13:44:32+00:00",
+  "recorded_by": {
+    "os_user": "taumoeps",
+    "git_user": "Steven Taumoepeau",
+    "git_email": "steven.taumoepeau@gmail.com"
+  },
+  "level": "attributed",
+  "note": "a typed name — attribution, not authentication; verified only by a signed commit from the approver (sdem governance verify)",
+  "details": {
+    "link": "APP-PORTAL DEPLOYED_AS DEP-PORTAL"
+  }
+}

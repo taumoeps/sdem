@@ -57,8 +57,8 @@ def base_layer():
     return dataset, f"the base BIAN {dataset['model_version']} that ships with SDEM — all {n} service domains"
 
 
-EXAMPLES = {'library-holds': 'library_holds'}   # synthetic examples that ship with SDEM (made-up data) — a core design; an installed extension adds its own (0.22, R-D6: sdem-bian's banking ones)
-CHECKOUT_DIR = {'library-holds': '0.20/library-holds'}   # where an example lives in a checkout, when not examples/<name>
+EXAMPLES = {'library-holds': 'library_holds', 'clinic-appointments': 'clinic_appointments'}   # synthetic examples that ship with SDEM (made-up data) — a core design; an installed extension adds its own (0.22, R-D6: sdem-bian's banking ones)
+CHECKOUT_DIR = {'library-holds': '0.20/library-holds', 'clinic-appointments': '0.20/clinic-appointments'}   # where an example lives in a checkout, when not examples/<name>
 
 
 def all_examples():

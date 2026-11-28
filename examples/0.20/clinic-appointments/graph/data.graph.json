@@ -1,0 +1,289 @@
+{
+  "graph": {
+    "id": "sdem:CLINIC-APPOINTMENTS-A2-data",
+    "type": "sdem.local",
+    "label": "A2 local knowledge graph (CLINIC-APPOINTMENTS-A2-data)",
+    "directed": true,
+    "metadata": {
+      "sdem_store_version": "1.0",
+      "export_sha256": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+      "level": "A2",
+      "model_id": "CLINIC-APPOINTMENTS-A2-data",
+      "model_version": "2026-11-29",
+      "metamodel_version": "0.20.0",
+      "source_system": "SDEM-NEW"
+    },
+    "nodes": {
+      "A2:DD-SCHED@1.0": {
+        "label": "Scheduling",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataDomain",
+          "id": "DD-SCHED",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Appointments, schedules and reminders.",
+          "attributes": {
+            "data_owner": "ROLE-RECEPTIONIST",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DD-PATIENT@1.0": {
+        "label": "Patient",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataDomain",
+          "id": "DD-PATIENT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Who the clinic's patients are.",
+          "attributes": {
+            "data_owner": "ROLE-RECEPTIONIST",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DE-PATIENT@1.0": {
+        "label": "patient",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataEntity",
+          "id": "DE-PATIENT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A registered patient and their contact details.",
+          "attributes": {
+            "attributes": [
+              "patient_reference",
+              "family_name",
+              "given_name",
+              "date_of_birth",
+              "mobile_number"
+            ],
+            "stored_in": [
+              "SYS-DB"
+            ],
+            "data_owner": "ROLE-RECEPTIONIST",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DE-APPT@1.0": {
+        "label": "appointment",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataEntity",
+          "id": "DE-APPT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "One booked time, its patient, clinician and status.",
+          "attributes": {
+            "attributes": [
+              "appointment_reference",
+              "patient_reference",
+              "clinician_reference",
+              "starts_at",
+              "status"
+            ],
+            "stored_in": [
+              "SYS-DB"
+            ],
+            "data_owner": "ROLE-RECEPTIONIST",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DE-SLOT@1.0": {
+        "label": "schedule_slot",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataEntity",
+          "id": "DE-SLOT",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A time a clinician is available.",
+          "attributes": {
+            "attributes": [
+              "clinician_reference",
+              "starts_at",
+              "ends_at",
+              "free"
+            ],
+            "stored_in": [
+              "SYS-DB"
+            ],
+            "data_owner": "ROLE-CLINICIAN",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DE-REMINDER@1.0": {
+        "label": "reminder",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataEntity",
+          "id": "DE-REMINDER",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "A reminder due or sent for an appointment.",
+          "attributes": {
+            "attributes": [
+              "appointment_reference",
+              "due_at",
+              "sent_at",
+              "channel"
+            ],
+            "stored_in": [
+              "SYS-DB"
+            ],
+            "data_owner": "ROLE-RECEPTIONIST",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DA-PATIENT-REF@1.0": {
+        "label": "patient_reference",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataAttribute",
+          "id": "DA-PATIENT-REF",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "The clinic's own reference for a patient.",
+          "attributes": {
+            "classification": "confidential",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DA-PATIENT-PHONE@1.0": {
+        "label": "mobile_number",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataAttribute",
+          "id": "DA-PATIENT-PHONE",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "Where reminders are sent.",
+          "attributes": {
+            "classification": "restricted",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DA-APPT-START@1.0": {
+        "label": "starts_at",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataAttribute",
+          "id": "DA-APPT-START",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "When the appointment begins.",
+          "attributes": {
+            "classification": "internal",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      },
+      "A2:DA-APPT-STATUS@1.0": {
+        "label": "status",
+        "metadata": {
+          "level": "A2",
+          "type": "A2.DataAttribute",
+          "id": "DA-APPT-STATUS",
+          "version": "1.0",
+          "lifecycle_status": "active",
+          "description": "booked, confirmed, arrived, missed or cancelled.",
+          "attributes": {
+            "classification": "internal",
+            "source_id": "document:CLINIC-DESIGN.md#6"
+          }
+        }
+      }
+    },
+    "edges": [
+      {
+        "id": "A2:DD-PATIENT-aggregation-DE-PATIENT",
+        "source": "A2:DD-PATIENT@1.0",
+        "target": "A2:DE-PATIENT@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-35"
+        }
+      },
+      {
+        "id": "A2:DD-SCHED-aggregation-DE-APPT",
+        "source": "A2:DD-SCHED@1.0",
+        "target": "A2:DE-APPT@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-35"
+        }
+      },
+      {
+        "id": "A2:DD-SCHED-aggregation-DE-SLOT",
+        "source": "A2:DD-SCHED@1.0",
+        "target": "A2:DE-SLOT@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-35"
+        }
+      },
+      {
+        "id": "A2:DD-SCHED-aggregation-DE-REMINDER",
+        "source": "A2:DD-SCHED@1.0",
+        "target": "A2:DE-REMINDER@1.0",
+        "relation": "aggregation",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-35"
+        }
+      },
+      {
+        "id": "A2:DE-PATIENT-composition-DA-PATIENT-REF",
+        "source": "A2:DE-PATIENT@1.0",
+        "target": "A2:DA-PATIENT-REF@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-33"
+        }
+      },
+      {
+        "id": "A2:DE-PATIENT-composition-DA-PATIENT-PHONE",
+        "source": "A2:DE-PATIENT@1.0",
+        "target": "A2:DA-PATIENT-PHONE@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-33"
+        }
+      },
+      {
+        "id": "A2:DE-APPT-composition-DA-APPT-START",
+        "source": "A2:DE-APPT@1.0",
+        "target": "A2:DA-APPT-START@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-33"
+        }
+      },
+      {
+        "id": "A2:DE-APPT-composition-DA-APPT-STATUS",
+        "source": "A2:DE-APPT@1.0",
+        "target": "A2:DA-APPT-STATUS@1.0",
+        "relation": "composition",
+        "metadata": {
+          "scope": "within-level",
+          "row": "RA3-33"
+        }
+      }
+    ]
+  }
+}

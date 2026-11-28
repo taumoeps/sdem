@@ -1,0 +1,209 @@
+{
+  "level": "data",
+  "model_id": "CLINIC-APPOINTMENTS-A2-data",
+  "model_version": "2026-11-29",
+  "metamodel_version": "0.20.0",
+  "source_system": "SDEM-NEW",
+  "instances": [
+    {
+      "id": "DD-SCHED",
+      "type": "data.DataDomain",
+      "version": "1.0",
+      "name": "Scheduling",
+      "lifecycle_status": "active",
+      "description": "Appointments, schedules and reminders.",
+      "attributes": {
+        "data_owner": "ROLE-RECEPTIONIST",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DD-PATIENT",
+      "type": "data.DataDomain",
+      "version": "1.0",
+      "name": "Patient",
+      "lifecycle_status": "active",
+      "description": "Who the clinic's patients are.",
+      "attributes": {
+        "data_owner": "ROLE-RECEPTIONIST",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DE-PATIENT",
+      "type": "data.DataEntity",
+      "version": "1.0",
+      "name": "patient",
+      "lifecycle_status": "active",
+      "description": "A registered patient and their contact details.",
+      "attributes": {
+        "attributes": [
+          "patient_reference",
+          "family_name",
+          "given_name",
+          "date_of_birth",
+          "mobile_number"
+        ],
+        "stored_in": [
+          "SYS-DB"
+        ],
+        "data_owner": "ROLE-RECEPTIONIST",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DE-APPT",
+      "type": "data.DataEntity",
+      "version": "1.0",
+      "name": "appointment",
+      "lifecycle_status": "active",
+      "description": "One booked time, its patient, clinician and status.",
+      "attributes": {
+        "attributes": [
+          "appointment_reference",
+          "patient_reference",
+          "clinician_reference",
+          "starts_at",
+          "status"
+        ],
+        "stored_in": [
+          "SYS-DB"
+        ],
+        "data_owner": "ROLE-RECEPTIONIST",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DE-SLOT",
+      "type": "data.DataEntity",
+      "version": "1.0",
+      "name": "schedule_slot",
+      "lifecycle_status": "active",
+      "description": "A time a clinician is available.",
+      "attributes": {
+        "attributes": [
+          "clinician_reference",
+          "starts_at",
+          "ends_at",
+          "free"
+        ],
+        "stored_in": [
+          "SYS-DB"
+        ],
+        "data_owner": "ROLE-CLINICIAN",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DE-REMINDER",
+      "type": "data.DataEntity",
+      "version": "1.0",
+      "name": "reminder",
+      "lifecycle_status": "active",
+      "description": "A reminder due or sent for an appointment.",
+      "attributes": {
+        "attributes": [
+          "appointment_reference",
+          "due_at",
+          "sent_at",
+          "channel"
+        ],
+        "stored_in": [
+          "SYS-DB"
+        ],
+        "data_owner": "ROLE-RECEPTIONIST",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DA-PATIENT-REF",
+      "type": "data.DataAttribute",
+      "version": "1.0",
+      "name": "patient_reference",
+      "lifecycle_status": "active",
+      "description": "The clinic's own reference for a patient.",
+      "attributes": {
+        "classification": "confidential",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DA-PATIENT-PHONE",
+      "type": "data.DataAttribute",
+      "version": "1.0",
+      "name": "mobile_number",
+      "lifecycle_status": "active",
+      "description": "Where reminders are sent.",
+      "attributes": {
+        "classification": "restricted",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DA-APPT-START",
+      "type": "data.DataAttribute",
+      "version": "1.0",
+      "name": "starts_at",
+      "lifecycle_status": "active",
+      "description": "When the appointment begins.",
+      "attributes": {
+        "classification": "internal",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "DA-APPT-STATUS",
+      "type": "data.DataAttribute",
+      "version": "1.0",
+      "name": "status",
+      "lifecycle_status": "active",
+      "description": "booked, confirmed, arrived, missed or cancelled.",
+      "attributes": {
+        "classification": "internal",
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "DD-PATIENT",
+      "kind": "aggregation",
+      "target": "DE-PATIENT"
+    },
+    {
+      "source": "DD-SCHED",
+      "kind": "aggregation",
+      "target": "DE-APPT"
+    },
+    {
+      "source": "DD-SCHED",
+      "kind": "aggregation",
+      "target": "DE-SLOT"
+    },
+    {
+      "source": "DD-SCHED",
+      "kind": "aggregation",
+      "target": "DE-REMINDER"
+    },
+    {
+      "source": "DE-PATIENT",
+      "kind": "composition",
+      "target": "DA-PATIENT-REF"
+    },
+    {
+      "source": "DE-PATIENT",
+      "kind": "composition",
+      "target": "DA-PATIENT-PHONE"
+    },
+    {
+      "source": "DE-APPT",
+      "kind": "composition",
+      "target": "DA-APPT-START"
+    },
+    {
+      "source": "DE-APPT",
+      "kind": "composition",
+      "target": "DA-APPT-STATUS"
+    }
+  ]
+}

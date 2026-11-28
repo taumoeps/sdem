@@ -1,0 +1,380 @@
+{
+  "id": "CE-001",
+  "change_set": "CS-001",
+  "layer": "technology",
+  "round": 1,
+  "at": "2026-11-28T13:44:07+00:00",
+  "agent": "architect",
+  "person": "jane.architect",
+  "impact": {
+    "records": [
+      {
+        "id": "ART-NOTIFY",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ART-NOTIFY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ART-PORTAL",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ART-PORTAL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ART-REGISTRY",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ART-REGISTRY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ART-SCHED",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ART-SCHED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DEP-NOTIFY",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DEP-NOTIFY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DEP-PORTAL",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DEP-PORTAL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DEP-REGISTRY",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DEP-REGISTRY added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "DEP-SCHED",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "DEP-SCHED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ENV-PROD",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ENV-PROD added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "LOC-REGION",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "LOC-REGION added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "NODE-APP",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "NODE-APP added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "NODE-DATA",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "NODE-DATA added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "NODE-EDGE",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "NODE-EDGE added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "SYS-DB",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "SYS-DB added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "SYS-MQ",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "SYS-MQ added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "SYS-RT",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "SYS-RT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "TIF-HTTPS",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "TIF-HTTPS added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "TSV-SMS",
+        "level": "technology",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "TSV-SMS added",
+        "rule": "add → design_change_required"
+      }
+    ],
+    "mappings_to_supersede": [],
+    "changed": [
+      "LOC-REGION",
+      "NODE-APP",
+      "NODE-DATA",
+      "NODE-EDGE",
+      "SYS-RT",
+      "SYS-DB",
+      "SYS-MQ",
+      "TSV-SMS",
+      "TIF-HTTPS",
+      "ENV-PROD",
+      "DEP-PORTAL",
+      "DEP-SCHED",
+      "DEP-NOTIFY",
+      "DEP-REGISTRY",
+      "ART-PORTAL",
+      "ART-SCHED",
+      "ART-NOTIFY",
+      "ART-REGISTRY"
+    ],
+    "coverage": {
+      "A1": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A2": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A3": {
+        "present": true,
+        "reached": false,
+        "result": "no_impact_detected",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [],
+        "unmapped_count": 0,
+        "evidence": "complete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer — no impact detected (not confirmed)"
+      },
+      "A4": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "design_change_required",
+        "related_within_layer": [
+          "ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ",
+          "ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL"
+        ],
+        "records": [
+          {
+            "id": "ART-NOTIFY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ART-PORTAL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ART-REGISTRY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ART-SCHED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DEP-NOTIFY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DEP-PORTAL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DEP-REGISTRY",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "DEP-SCHED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ENV-PROD",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "LOC-REGION",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "NODE-APP",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "NODE-DATA",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "NODE-EDGE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "SYS-DB",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "SYS-MQ",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "SYS-RT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "TIF-HTTPS",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "TSV-SMS",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          }
+        ],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ART-NOTIFY",
+          "ART-PORTAL",
+          "ART-REGISTRY",
+          "ART-SCHED",
+          "DEP-NOTIFY",
+          "DEP-PORTAL",
+          "DEP-REGISTRY",
+          "DEP-SCHED",
+          "NODE-APP",
+          "NODE-DATA",
+          "NODE-EDGE",
+          "SYS-DB",
+          "SYS-MQ",
+          "SYS-RT",
+          "TSV-SMS"
+        ],
+        "unmapped_count": 15,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "18 record(s) reached through approved links; the strongest rule gives design_change_required; evidence incomplete: 0 link(s) not approved, 15 record(s) with no approved link where one is expected; 2 record(s) linked inside the layer to the changed record(s) are not followed by the impact rules: ZONE-CLINIC-APPOINTMENTS-CLOUD-DMZ, ZONE-CLINIC-APPOINTMENTS-CLOUD-INTERNAL"
+      }
+    },
+    "basis": {
+      "rules_version": "0.5.0",
+      "files": {
+        "business.json": "fb01969becff969da51a4fa3ce9cda652482931824975535f5e8ff31e88a19d5",
+        "data.json": "5630a9e6a043abc118e343bec0c5a01ee42645d8e42112e449ed13d83d2e950c",
+        "application.json": "54170f9a64196f17e377f203112eb74f4744d679ebdd6619b78f9473a64c4823",
+        "technology.json": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c",
+        "mappings.json": "968734aa49bb5c75c5fd6be214905beaa0219a5ad441c511b89a0e3d1232b0e6"
+      },
+      "approved_links": 0,
+      "approved_links_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}

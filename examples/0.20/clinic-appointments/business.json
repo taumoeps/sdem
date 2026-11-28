@@ -1,0 +1,440 @@
+{
+  "level": "business",
+  "model_id": "CLINIC-APPOINTMENTS-A1",
+  "model_version": "2026-11-29",
+  "metamodel_version": "0.20.0",
+  "source_system": "SDEM-NEW",
+  "instances": [
+    {
+      "id": "CAP-CARE",
+      "type": "business.BusinessCapability",
+      "version": "1.0",
+      "name": "Outpatient care",
+      "lifecycle_status": "active",
+      "description": "Seeing patients who come in for an appointment, not a stay.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#2"
+      }
+    },
+    {
+      "id": "CAP-APPT",
+      "type": "business.BusinessCapability",
+      "version": "1.0",
+      "name": "Appointment management",
+      "lifecycle_status": "active",
+      "description": "Offering, booking, confirming and changing appointments.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#2"
+      }
+    },
+    {
+      "id": "CAP-REG",
+      "type": "business.BusinessCapability",
+      "version": "1.0",
+      "name": "Patient registration",
+      "lifecycle_status": "active",
+      "description": "Knowing who a patient is and how to reach them.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#2"
+      }
+    },
+    {
+      "id": "VS-VISIT",
+      "type": "business.ValueStream",
+      "version": "1.0",
+      "name": "Book and attend an appointment",
+      "lifecycle_status": "active",
+      "description": "From a patient asking for an appointment to being seen.",
+      "attributes": {
+        "stages": [
+          "VSS-REQUEST",
+          "VSS-CONFIRM",
+          "VSS-ATTEND"
+        ],
+        "source_id": "document:CLINIC-DESIGN.md#3"
+      }
+    },
+    {
+      "id": "VSS-REQUEST",
+      "type": "business.ValueStreamStage",
+      "version": "1.0",
+      "name": "Request",
+      "lifecycle_status": "active",
+      "description": "The patient asks for a time with a clinician.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#3"
+      }
+    },
+    {
+      "id": "VSS-CONFIRM",
+      "type": "business.ValueStreamStage",
+      "version": "1.0",
+      "name": "Confirm",
+      "lifecycle_status": "active",
+      "description": "The clinic confirms the time and reminds the patient.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#3"
+      }
+    },
+    {
+      "id": "VSS-ATTEND",
+      "type": "business.ValueStreamStage",
+      "version": "1.0",
+      "name": "Attend",
+      "lifecycle_status": "active",
+      "description": "The patient arrives, checks in and is seen.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#3"
+      }
+    },
+    {
+      "id": "PRC-REGISTER",
+      "type": "business.BusinessProcess",
+      "version": "1.0",
+      "name": "Register a patient",
+      "lifecycle_status": "active",
+      "description": "Record a new patient, or find one already known.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "PRC-BOOK",
+      "type": "business.BusinessProcess",
+      "version": "1.0",
+      "name": "Book an appointment",
+      "lifecycle_status": "active",
+      "description": "Offer free times and hold the one the patient picks.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "PRC-REMIND",
+      "type": "business.BusinessProcess",
+      "version": "1.0",
+      "name": "Remind the patient",
+      "lifecycle_status": "active",
+      "description": "A reminder the day before, with a way to cancel.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "PRC-CHECKIN",
+      "type": "business.BusinessProcess",
+      "version": "1.0",
+      "name": "Check in on arrival",
+      "lifecycle_status": "active",
+      "description": "The front desk marks the patient as arrived.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "PRC-CANCEL",
+      "type": "business.BusinessProcess",
+      "version": "1.0",
+      "name": "Cancel or reschedule",
+      "lifecycle_status": "active",
+      "description": "Free the time so another patient can have it.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "ACT-CLINIC",
+      "type": "business.BusinessActor",
+      "version": "1.0",
+      "name": "The clinic",
+      "lifecycle_status": "active",
+      "description": "A made-up community clinic.",
+      "attributes": {
+        "actor_kind": "formal organisation",
+        "source_id": "document:CLINIC-DESIGN.md#1"
+      }
+    },
+    {
+      "id": "ACT-PATIENT",
+      "type": "business.BusinessActor",
+      "version": "1.0",
+      "name": "Patient",
+      "lifecycle_status": "active",
+      "description": "Anyone who books an appointment.",
+      "attributes": {
+        "actor_kind": "person",
+        "external": true,
+        "source_id": "document:CLINIC-DESIGN.md#1"
+      }
+    },
+    {
+      "id": "ACT-FRONTDESK",
+      "type": "business.BusinessActor",
+      "version": "1.0",
+      "name": "Front desk team",
+      "lifecycle_status": "active",
+      "description": "Reception staff at the clinic.",
+      "attributes": {
+        "actor_kind": "organisational unit",
+        "source_id": "document:CLINIC-DESIGN.md#1"
+      }
+    },
+    {
+      "id": "ROLE-RECEPTIONIST",
+      "type": "business.BusinessRole",
+      "version": "1.0",
+      "name": "Receptionist",
+      "lifecycle_status": "active",
+      "description": "Checks patients in and changes bookings for them.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#1"
+      }
+    },
+    {
+      "id": "ROLE-CLINICIAN",
+      "type": "business.BusinessRole",
+      "version": "1.0",
+      "name": "Clinician",
+      "lifecycle_status": "active",
+      "description": "Sees patients; owns their clinical schedule.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#1"
+      }
+    },
+    {
+      "id": "BSV-BOOKING",
+      "type": "business.BusinessService",
+      "version": "1.0",
+      "name": "Online booking",
+      "lifecycle_status": "active",
+      "description": "Patients book, change and cancel their own appointments.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#5"
+      }
+    },
+    {
+      "id": "BSV-REMINDERS",
+      "type": "business.BusinessService",
+      "version": "1.0",
+      "name": "Appointment reminders",
+      "lifecycle_status": "active",
+      "description": "A message before every appointment.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#5"
+      }
+    },
+    {
+      "id": "BO-APPT",
+      "type": "business.BusinessObject",
+      "version": "1.0",
+      "name": "Appointment",
+      "lifecycle_status": "active",
+      "description": "A time held for one patient with one clinician.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "BO-PATIENT",
+      "type": "business.BusinessObject",
+      "version": "1.0",
+      "name": "Patient details",
+      "lifecycle_status": "active",
+      "description": "Who the patient is and how to contact them.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "BO-SCHEDULE",
+      "type": "business.BusinessObject",
+      "version": "1.0",
+      "name": "Clinician schedule",
+      "lifecycle_status": "active",
+      "description": "The times each clinician is available.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#6"
+      }
+    },
+    {
+      "id": "EV-REQUESTED",
+      "type": "business.BusinessEvent",
+      "version": "1.0",
+      "name": "Appointment requested",
+      "lifecycle_status": "active",
+      "description": "A patient asks for an appointment.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "EV-MISSED",
+      "type": "business.BusinessEvent",
+      "version": "1.0",
+      "name": "Appointment missed",
+      "lifecycle_status": "active",
+      "description": "The patient did not come and did not cancel.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#4"
+      }
+    },
+    {
+      "id": "BIF-PORTAL",
+      "type": "business.BusinessInterface",
+      "version": "1.0",
+      "name": "Patient booking portal",
+      "lifecycle_status": "active",
+      "description": "Where patients book online.",
+      "attributes": {
+        "source_id": "document:CLINIC-DESIGN.md#5"
+      }
+    }
+  ],
+  "relationships": [
+    {
+      "source": "CAP-CARE",
+      "kind": "composition",
+      "target": "CAP-APPT"
+    },
+    {
+      "source": "CAP-CARE",
+      "kind": "composition",
+      "target": "CAP-REG"
+    },
+    {
+      "source": "CAP-APPT",
+      "kind": "serving",
+      "target": "VS-VISIT"
+    },
+    {
+      "source": "VS-VISIT",
+      "kind": "composition",
+      "target": "VSS-REQUEST"
+    },
+    {
+      "source": "VS-VISIT",
+      "kind": "composition",
+      "target": "VSS-CONFIRM"
+    },
+    {
+      "source": "VS-VISIT",
+      "kind": "composition",
+      "target": "VSS-ATTEND"
+    },
+    {
+      "source": "PRC-BOOK",
+      "kind": "realization",
+      "target": "VSS-REQUEST"
+    },
+    {
+      "source": "PRC-REMIND",
+      "kind": "realization",
+      "target": "VSS-CONFIRM"
+    },
+    {
+      "source": "PRC-CHECKIN",
+      "kind": "realization",
+      "target": "VSS-ATTEND"
+    },
+    {
+      "source": "PRC-REGISTER",
+      "kind": "realization",
+      "target": "CAP-REG"
+    },
+    {
+      "source": "PRC-BOOK",
+      "kind": "realization",
+      "target": "CAP-APPT"
+    },
+    {
+      "source": "PRC-REMIND",
+      "kind": "realization",
+      "target": "CAP-APPT"
+    },
+    {
+      "source": "PRC-CHECKIN",
+      "kind": "realization",
+      "target": "CAP-APPT"
+    },
+    {
+      "source": "PRC-CANCEL",
+      "kind": "realization",
+      "target": "CAP-APPT"
+    },
+    {
+      "source": "PRC-BOOK",
+      "kind": "realization",
+      "target": "BSV-BOOKING"
+    },
+    {
+      "source": "PRC-CANCEL",
+      "kind": "realization",
+      "target": "BSV-BOOKING"
+    },
+    {
+      "source": "PRC-REMIND",
+      "kind": "realization",
+      "target": "BSV-REMINDERS"
+    },
+    {
+      "source": "ACT-CLINIC",
+      "kind": "aggregation",
+      "target": "ACT-FRONTDESK"
+    },
+    {
+      "source": "ACT-FRONTDESK",
+      "kind": "assignment",
+      "target": "ROLE-RECEPTIONIST"
+    },
+    {
+      "source": "ROLE-RECEPTIONIST",
+      "kind": "assignment",
+      "target": "PRC-CHECKIN"
+    },
+    {
+      "source": "ACT-CLINIC",
+      "kind": "composition",
+      "target": "BIF-PORTAL"
+    },
+    {
+      "source": "PRC-BOOK",
+      "kind": "access",
+      "target": "BO-APPT"
+    },
+    {
+      "source": "PRC-BOOK",
+      "kind": "access",
+      "target": "BO-SCHEDULE"
+    },
+    {
+      "source": "PRC-REGISTER",
+      "kind": "access",
+      "target": "BO-PATIENT"
+    },
+    {
+      "source": "PRC-CANCEL",
+      "kind": "access",
+      "target": "BO-APPT"
+    },
+    {
+      "source": "EV-REQUESTED",
+      "kind": "triggering",
+      "target": "PRC-BOOK"
+    },
+    {
+      "source": "PRC-CHECKIN",
+      "kind": "triggering",
+      "target": "EV-MISSED"
+    },
+    {
+      "source": "BIF-PORTAL",
+      "kind": "serving",
+      "target": "ACT-PATIENT"
+    },
+    {
+      "source": "ACT-CLINIC",
+      "kind": "assignment",
+      "target": "ROLE-CLINICIAN"
+    }
+  ]
+}

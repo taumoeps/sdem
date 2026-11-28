@@ -124,14 +124,14 @@
       "definition_source": "sdem_extension",
       "alignment_kind": "related",
       "reference": {
-        "standard": "BIAN Semantic API",
-        "release": "8.1",
-        "concept": "Service Operation (API)",
-        "uri": "https://bian.org/wp-content/uploads/2024/12/BIAN-Semantic-API-Pactitioner-Guide-V8.1-FINAL.pdf",
-        "locator": "Practitioner Guide"
+        "standard": "OpenAPI Specification",
+        "release": "3.1.0",
+        "concept": "Operation Object",
+        "uri": "https://spec.openapis.org/oas/v3.1.0",
+        "locator": "Operation Object"
       },
       "evidence_status": "proposed_extension",
-      "reasoning": "SDEM extension: ArchiMate has no element for a single API operation (it stops at the interface). SDEM adds it because BIAN's Semantic API maps each service operation to one REST operation (Practitioner Guide §3.5), and its attributes follow the public OpenAPI standard (method, path, payload).",
+      "reasoning": "SDEM extension: ArchiMate has no element for a single API operation (it stops at the interface). SDEM adds one operation of an API contract as a record; its key and attributes follow the public OpenAPI standard (method, path, payload). (Until metamodel 0.20.1 it cited BIAN's Semantic API, whose service operations map to such operations — that is sdem-bian's now.)",
       "confidence": "medium",
       "confidence_basis": "built on a standard concept as SDEM chose to model it",
       "identifier": {

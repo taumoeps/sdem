@@ -1,0 +1,30 @@
+{
+  "format": "sdem-ledger/1",
+  "files": {
+    "application.json": {
+      "sha256": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3",
+      "by": "sdem change propose",
+      "at": "2026-11-29T02:44:08"
+    },
+    "business.json": {
+      "sha256": "f410f7a8e69c89ab1ef7917fdb5db5eb3e15300f9c7e9a1452f4d4e2e61348ad",
+      "by": "sdem change propose",
+      "at": "2026-11-29T02:46:16"
+    },
+    "data.json": {
+      "sha256": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+      "by": "sdem change propose",
+      "at": "2026-11-29T02:44:08"
+    },
+    "mappings.json": {
+      "sha256": "bcbc9050caa6305dc3fcf4e737e1f8b4347c1f1c15188b2487be299bbce426fe",
+      "by": "sdem connect BSV-BOOKING",
+      "at": "2026-11-29T03:31:34"
+    },
+    "technology.json": {
+      "sha256": "a491c75a2fe5a0eb92064278544c8c1b0abe4892f3cfb89179d8775a0f64abc3",
+      "by": "sdem change propose",
+      "at": "2026-11-29T02:46:16"
+    }
+  }
+}

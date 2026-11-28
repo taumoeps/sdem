@@ -1,0 +1,520 @@
+{
+  "id": "CE-004",
+  "change_set": "CS-004",
+  "layer": "business",
+  "round": 1,
+  "at": "2026-11-28T13:44:09+00:00",
+  "agent": "architect",
+  "person": "jane.architect",
+  "impact": {
+    "records": [
+      {
+        "id": "ACT-CLINIC",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ACT-CLINIC added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ACT-FRONTDESK",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ACT-FRONTDESK added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ACT-PATIENT",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ACT-PATIENT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BIF-PORTAL",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BIF-PORTAL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BO-APPT",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BO-APPT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BO-PATIENT",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BO-PATIENT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BO-SCHEDULE",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BO-SCHEDULE added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BSV-BOOKING",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BSV-BOOKING added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "BSV-REMINDERS",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "BSV-REMINDERS added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "CAP-APPT",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "CAP-APPT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "CAP-CARE",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "CAP-CARE added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "CAP-REG",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "CAP-REG added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "EV-MISSED",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "EV-MISSED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "EV-REQUESTED",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "EV-REQUESTED added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "PRC-BOOK",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "PRC-BOOK added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "PRC-CANCEL",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "PRC-CANCEL added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "PRC-CHECKIN",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "PRC-CHECKIN added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "PRC-REGISTER",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "PRC-REGISTER added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "PRC-REMIND",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "PRC-REMIND added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ROLE-CLINICIAN",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ROLE-CLINICIAN added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "ROLE-RECEPTIONIST",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "ROLE-RECEPTIONIST added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "VS-VISIT",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "VS-VISIT added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "VSS-ATTEND",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "VSS-ATTEND added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "VSS-CONFIRM",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "VSS-CONFIRM added",
+        "rule": "add → design_change_required"
+      },
+      {
+        "id": "VSS-REQUEST",
+        "level": "business",
+        "classification": "design_change_required",
+        "via": [],
+        "cause": "VSS-REQUEST added",
+        "rule": "add → design_change_required"
+      }
+    ],
+    "mappings_to_supersede": [],
+    "changed": [
+      "CAP-CARE",
+      "CAP-APPT",
+      "CAP-REG",
+      "VS-VISIT",
+      "VSS-REQUEST",
+      "VSS-CONFIRM",
+      "VSS-ATTEND",
+      "PRC-REGISTER",
+      "PRC-BOOK",
+      "PRC-REMIND",
+      "PRC-CHECKIN",
+      "PRC-CANCEL",
+      "ACT-CLINIC",
+      "ACT-PATIENT",
+      "ACT-FRONTDESK",
+      "ROLE-RECEPTIONIST",
+      "ROLE-CLINICIAN",
+      "BSV-BOOKING",
+      "BSV-REMINDERS",
+      "BO-APPT",
+      "BO-PATIENT",
+      "BO-SCHEDULE",
+      "EV-REQUESTED",
+      "EV-MISSED",
+      "BIF-PORTAL"
+    ],
+    "coverage": {
+      "A1": {
+        "present": true,
+        "reached": true,
+        "result": "impact_detected",
+        "classification": "design_change_required",
+        "related_within_layer": [],
+        "records": [
+          {
+            "id": "ACT-CLINIC",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ACT-FRONTDESK",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ACT-PATIENT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BIF-PORTAL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BO-APPT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BO-PATIENT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BO-SCHEDULE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BSV-BOOKING",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "BSV-REMINDERS",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "CAP-APPT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "CAP-CARE",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "CAP-REG",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "EV-MISSED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "EV-REQUESTED",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "PRC-BOOK",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "PRC-CANCEL",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "PRC-CHECKIN",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "PRC-REGISTER",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "PRC-REMIND",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ROLE-CLINICIAN",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "ROLE-RECEPTIONIST",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "VS-VISIT",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "VSS-ATTEND",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "VSS-CONFIRM",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          },
+          {
+            "id": "VSS-REQUEST",
+            "classification": "design_change_required",
+            "via": [],
+            "rule": "add → design_change_required"
+          }
+        ],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ACT-CLINIC",
+          "ACT-FRONTDESK",
+          "ACT-PATIENT",
+          "BIF-PORTAL",
+          "BO-APPT",
+          "BO-PATIENT",
+          "BO-SCHEDULE",
+          "BSV-BOOKING",
+          "BSV-REMINDERS",
+          "EV-MISSED",
+          "EV-REQUESTED",
+          "PRC-BOOK",
+          "PRC-CANCEL",
+          "PRC-CHECKIN",
+          "PRC-REGISTER",
+          "PRC-REMIND",
+          "ROLE-CLINICIAN",
+          "ROLE-RECEPTIONIST"
+        ],
+        "unmapped_count": 18,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "25 record(s) reached through approved links; the strongest rule gives design_change_required; evidence incomplete: 0 link(s) not approved, 18 record(s) with no approved link where one is expected"
+      },
+      "A2": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "DE-APPT",
+          "DE-PATIENT",
+          "DE-REMINDER",
+          "DE-SLOT"
+        ],
+        "unmapped_count": 4,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      },
+      "A3": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "AIF-BOOKING-API",
+          "APF-SLOTS",
+          "API-APPT-CANCEL",
+          "API-APPT-CREATE",
+          "API-SLOTS-LIST",
+          "APP-NOTIFY",
+          "APP-PORTAL",
+          "APP-REGISTRY",
+          "APP-SCHED",
+          "APS-BOOK",
+          "APS-REGISTER",
+          "APS-REMIND",
+          "EVA-BOOKED"
+        ],
+        "unmapped_count": 13,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      },
+      "A4": {
+        "present": true,
+        "reached": false,
+        "result": "evidence_incomplete",
+        "classification": "no_impact",
+        "related_within_layer": [],
+        "records": [],
+        "paths": [],
+        "unapproved_links": [],
+        "unmapped_records": [
+          "ART-NOTIFY",
+          "ART-PORTAL",
+          "ART-REGISTRY",
+          "ART-SCHED",
+          "DEP-NOTIFY",
+          "DEP-PORTAL",
+          "DEP-REGISTRY",
+          "DEP-SCHED",
+          "NODE-APP",
+          "NODE-DATA",
+          "NODE-EDGE",
+          "SYS-DB",
+          "SYS-MQ",
+          "SYS-RT",
+          "TSV-SMS"
+        ],
+        "unmapped_count": 15,
+        "evidence": "incomplete",
+        "confirmed": false,
+        "reason": "no approved path reaches this layer, and its links are incomplete — impact through the missing links cannot be seen"
+      }
+    },
+    "basis": {
+      "rules_version": "0.5.0",
+      "files": {
+        "business.json": "adf9aeacacd0752c9b4fd4a43e3c48a2725b6fdb0f687bbab3c871a678d0394e",
+        "data.json": "d76c8ce436618d3f89d772b5b50ad1bc6809ca761d0250c599d02b6a017b945f",
+        "application.json": "e39c568b14fedb7e222c2a0094c9ccc800c2f065e6f81c849ffc1fa8032709a3",
+        "technology.json": "56a08a2684e46b0f90616770ca05c23fb115f06cb60aea1a416675246a41232c",
+        "mappings.json": "968734aa49bb5c75c5fd6be214905beaa0219a5ad441c511b89a0e3d1232b0e6"
+      },
+      "approved_links": 0,
+      "approved_links_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+}
