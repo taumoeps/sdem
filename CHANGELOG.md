@@ -2,6 +2,10 @@
 
 > Entries before 0.7.0 describe the project under its former name, **SDMM (BIAN Service Domain Mapping Model)**, and its former terms; they are kept as written.
 
+## 0.22.3 — a faster trace (2026-11-29)
+
+- **The trace walk is several times faster, with the same answers.** It looked through every link for every record it reached; it now indexes them once. `sdem status` — which gives its verdicts since 0.22.1 and so runs the whole integrity check — took 64 s on the Payment design and now takes 14 s (it was 15 s before 0.22.1); `sdem model integrity --check` 36 s → 7 s; SDEM's own test suite a third faster. DESNRE's design narratives call `sdem status`: on 0.22.2 they ran past the site's five-minute limit and were not written.
+
 ## 0.22.2 — the trace reaches the data; a clinic design without BIAN (2026-11-29)
 
 - **The trace follows an application to the data it uses** (FT-16, the owner's approval). In SDEM 0.20's form an application element's use of data is ACCESSED_BY, from the data entity to the element, and the trace never walked it the other way — so in a design without BIAN, a business service, capability or actor could not reach the Data layer, and MID-05 could not be met. The full trace now walks it both ways — an element reaches its data (`ACCESSES`), data reaches the elements that use it and what depends on them — but a path that takes the new hop takes no other access link, so no trace runs from one application to another through data they share. `--direct-only` is unchanged.

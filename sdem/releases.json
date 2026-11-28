@@ -643,6 +643,17 @@
       "deprecations": [],
       "actions": [],
       "summary": "The trace follows an application to the data it uses (FT-16): a design without BIAN connects its business to its data, and every record of the new clinic example reaches every layer; a banking design's traces gain those paths, none loses one. A second design without BIAN ships with SDEM (sdem new --example clinic-appointments). The API operation type cites OpenAPI, not BIAN."
+    },
+    {
+      "version": "0.22.3",
+      "date": "2026-11-29",
+      "kind": "patch",
+      "metamodel": "0.20.0",
+      "migration": null,
+      "breaking": [],
+      "deprecations": [],
+      "actions": [],
+      "summary": "The trace walk is several times faster: sdem status, which gives its verdicts since 0.22.1, took 64 s on the Payment design and now takes 14 s — DESNRE's narratives, which call it, ran past the site's time limit. The answers are the same."
     }
   ]
 }

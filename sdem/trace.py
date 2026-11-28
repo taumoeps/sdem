@@ -45,12 +45,14 @@ def walk(edges, start, direction='down'):
     """
     ents = known_entities(edges)
     forward = direction == 'down'
+    out = {}   # each record's edges in the walk's direction, in the order given — the same tree as scanning every edge each time, without the scan
+    for e in edges: out.setdefault((e['source'] if forward else e['target'])['id'], []).append(e)
     def node(eid, seen, came=frozenset()):
         here = {'id': eid, 'type': (ents.get(eid) or {}).get('type'), 'children': []}
         taken = {}
-        for e in edges:
+        for e in out.get(eid, ()):
             a, b = (e['source'], e['target']) if forward else (e['target'], e['source'])
-            if a['id'] == eid and b['id'] not in seen:
+            if b['id'] not in seen:
                 if e.get('once') and ((e.get('fresh') and e['once'] in came) or e['once'] + '+' in came): continue   # FT-16: after the new hop, no other of its kind; the new hop never after one
                 key = (e['relationship'], b['id'])
                 if key in taken:   # same arrow recorded more than once (e.g. approved + proposed): one hop, all ids
